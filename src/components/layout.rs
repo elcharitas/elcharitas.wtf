@@ -174,12 +174,12 @@ pub fn AppLayout(props: &LayoutProps) -> Node {
 pub fn Navigation() -> Node {
     rsx! {
         <header class="site-header">
-            <a href="/" class="site-brand" aria_label="Elcharitas, home"><span class="brand-symbol" aria_hidden={true}>"✳"</span>"ELCHARITAS"<span class="brand-period">"."</span></a>
+            <a href="/" class="site-brand" aria_label="Elcharitas, home"><span class="brand-symbol" aria_hidden={true}>"✳"</span>"elcharitas"<span class="brand-period">"."</span></a>
             <nav class="desktop-nav" aria_label="Primary navigation">
-                <a href="/projects" data_nav_href="/projects"><span>"01"</span>"Work"</a>
-                <a href="/publications" data_nav_href="/publications"><span>"02"</span>"Research"</a>
-                <a href="/essays" data_nav_href="/essays"><span>"03"</span>"Writing"</a>
-                <a href="/resume" data_nav_href="/resume"><span>"04"</span>"About"</a>
+                <a href="/projects" data_nav_href="/projects">"Work"</a>
+                <a href="/publications" data_nav_href="/publications">"Research"</a>
+                <a href="/essays" data_nav_href="/essays">"Writing"</a>
+                <a href="/resume" data_nav_href="/resume">"About"</a>
             </nav>
             <div class="header-actions">
                 <button type="button" class="motion-toggle" data_motion_toggle aria_label="Pause animations"><span aria_hidden={true}>"Ⅱ"</span></button>
@@ -221,7 +221,7 @@ pub fn PageLayout(props: &LayoutProps) -> Node {
                     </main>
 
                     <footer class="garden-footer">
-                        <div class="footer-top"><a href="/" class="footer-wordmark">"ELCHARITAS."</a><p>"Software. Science. A little curiosity."</p><a href="#main-content" class="back-to-top">"Back to top ↑"</a></div>
+                        <div class="footer-top"><a href="/" class="footer-wordmark">"elcharitas."</a><p>"Software. Science. A little curiosity."</p><a href="#main-content" class="back-to-top">"Back to top ↑"</a></div>
                         <div class="footer-bottom"><p>"© "{chrono::Utc::now().format("%Y").to_string()}" Kehinde Jonathan Irhodia"</p><nav class="garden-footer-links" aria_label="Elsewhere"><a href="/newsletter">"Newsletter ↗"</a><a href="/adventures">"Timeline ↗"</a><a href="/rss.xml">"RSS ↗"</a><a href="https://linkedin.com/in/elcharitas" target="_blank" rel="noopener noreferrer">"LinkedIn ↗"</a><a href="https://github.com/elcharitas" target="_blank" rel="noopener noreferrer">"GitHub ↗"</a></nav></div>
                     </footer>
                 </div>

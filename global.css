@@ -118,7 +118,10 @@ main:focus { outline: none; }
 .eyebrow, .meta-label { font-family: var(--font-mono); color: var(--muted); font-size: 11px; font-weight: 400; letter-spacing: 0.02em; line-height: 1.6; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 230px; column-gap: 64px; align-items: center; padding: 58px 0 64px; }
 .hero-copy { animation: enter 700ms var(--ease) both; }
-.hero-intro { margin: 0 0 18px; }
+.hero-intro { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
+.hero-intro p { margin: 0; }
+.hero-avatar { width: 48px; height: 48px; flex-shrink: 0; border: 1px solid var(--line); border-radius: 50%; object-fit: cover; transition: transform 250ms var(--ease); }
+.hero-avatar:hover { transform: rotate(-5deg); }
 .hero h1 { font-family: var(--font-mono); font-size: clamp(26px, 3vw, 34px); font-weight: 400; line-height: 1.4; letter-spacing: -0.06em; margin: 0 0 22px; }
 .hero h1 > span { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .hero-description { max-width: 530px; color: var(--text-body); font-size: 14px; line-height: 1.95; margin: 0; }
@@ -264,7 +267,7 @@ html:has(.motion-paused) { scroll-behavior: auto; }
     .garden-layout { padding: 0 24px; }
     .hero { grid-template-columns: 1fr; padding: 36px 0 18px; }
     .hero h1 { font-size: clamp(24px, 6.8vw, 29px); letter-spacing: -0.06em; }
-    .hero-intro { font-size: 10px; }
+    .hero-intro .eyebrow { font-size: 10px; }
     .hero-description { font-size: 13px; }
     .hero-actions { gap: 18px; margin-top: 23px; }
     .hero-actions .quiet-link { font-size: 10px; }

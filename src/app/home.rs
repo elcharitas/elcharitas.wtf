@@ -31,7 +31,10 @@ pub fn HomePage() -> Node {
             <div class="portfolio-home">
                 <section class="hero" aria_labelledby="hero-title">
                     <div class="hero-copy">
-                        <p class="eyebrow hero-intro">"Software engineer & researcher"</p>
+                        <div class="hero-intro">
+                            <img class="hero-avatar" src="https://github.com/elcharitas.png?size=192" alt="Kehinde Jonathan Irhodia" />
+                            <p class="eyebrow">"Software engineer & researcher"</p>
+                        </div>
                         <h1 id="hero-title">"Hey, I’m "<span>"Jonathan"</span>"."</h1>
                         <p class="hero-description">"I build "<mark>"systems software"</mark>" and explore "<mark>"biodiagnostics"</mark>". This is a small home for my projects, research, and things I’m figuring out along the way."</p>
                         <div class="hero-actions">

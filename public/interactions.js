@@ -1,5 +1,27 @@
 (function () {
     const body = document.body;
+    const root = document.documentElement;
+    const themeButton = document.querySelector('[data-theme-toggle]');
+
+    function setTheme(theme) {
+        const dark = theme === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        const color = document.querySelector('meta[name="theme-color"]');
+        if (color) color.content = dark ? '#0a0a0a' : '#faf9f6';
+        if (themeButton) {
+            themeButton.setAttribute('aria-pressed', String(dark));
+            themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+            themeButton.querySelector('[data-theme-label]').textContent = dark ? 'Light' : 'Dark';
+            themeButton.querySelector('[data-theme-icon]').textContent = dark ? '☼' : '◐';
+        }
+    }
+    setTheme(root.dataset.theme);
+    if (themeButton) themeButton.addEventListener('click', function () {
+        setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+        try {
+            localStorage.setItem('portfolio-theme', root.dataset.theme);
+        } catch {}
+    });
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const motionButton = document.querySelector('[data-motion-toggle]');
     let paused = preference.matches;

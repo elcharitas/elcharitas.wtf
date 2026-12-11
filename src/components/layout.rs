@@ -156,8 +156,9 @@ pub fn AppLayout(props: &LayoutProps) -> Node {
                 <link rel="icon" href={&METADATA.icons.shortcut} />
                 <link rel="shortcut icon" href={&METADATA.icons.shortcut} />
                 <link rel="apple-touch-icon" href={&METADATA.icons.shortcut} />
+                <meta name="theme-color" content="#faf9f6" />
+                <script _dangerously_set_inner_html={include_str!("../../public/theme.js")} />
                 <link rel="stylesheet" href="/styles.css" />
-                <meta name="theme-color" content="#0a0a0a" />
             </head>
             <body class="garden-site">
                 <a href="#main-content" class="skip-link">"Skip to content"</a>
@@ -182,6 +183,7 @@ pub fn Navigation() -> Node {
                 <a href="/resume" data_nav_href="/resume">"About"</a>
             </nav>
             <div class="header-actions">
+                <button type="button" class="theme-toggle" data_theme_toggle aria_label="Switch to dark theme"><span aria_hidden={true} data_theme_icon>"◐"</span><span data_theme_label>"Dark"</span></button>
                 <button type="button" class="motion-toggle" data_motion_toggle aria_label="Pause animations"><span aria_hidden={true}>"Ⅱ"</span></button>
                 <a href="https://github.com/elcharitas" class="header-github" target="_blank" rel="noopener noreferrer">"GitHub ↗"</a>
                 <div class="mobile-menu">

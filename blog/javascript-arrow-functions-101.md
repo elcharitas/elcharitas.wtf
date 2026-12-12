@@ -1,5 +1,6 @@
 ---
 title: "JavaScript Arrow Functions 101"
+published_at: 2022-12-04
 slug: javascript-arrow-functions-101
 tags: javascript
 

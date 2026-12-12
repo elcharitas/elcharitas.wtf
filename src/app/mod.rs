@@ -61,7 +61,7 @@ pub fn create_router() -> Router {
     #[cfg(target_arch = "wasm32")]
     let router = router.route(
         "/blog",
-        get(|| async { axum::response::Redirect::permanent("/") }),
+        get(|| async { axum::response::Redirect::permanent("/essays") }),
     );
 
     router

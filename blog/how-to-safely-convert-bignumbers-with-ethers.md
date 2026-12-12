@@ -1,5 +1,6 @@
 ---
 title: "How to Safely convert BigNumbers with ethers"
+published_at: 2022-04-30
 slug: how-to-safely-convert-bignumbers-with-ethers
 tags: web3
 

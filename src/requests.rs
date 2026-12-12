@@ -118,6 +118,18 @@ pub fn parse_post_from_markdown(slug: &str, raw: &str) -> Post {
             .unwrap_or_else(|| slug.to_string())
     });
 
+    let published_at = parse_frontmatter_field(raw, "published_at")
+        .and_then(|date| chrono::NaiveDate::parse_from_str(date, "%Y-%m-%d").ok())
+        .or_else(|| {
+            let date = parse_frontmatter_field(raw, "datePublished")?
+                .split_whitespace()
+                .take(4)
+                .collect::<Vec<_>>()
+                .join(" ");
+            chrono::NaiveDate::parse_from_str(&date, "%a %b %d %Y").ok()
+        })
+        .map(|date| date.format("%Y-%m-%d").to_string());
+
     let body = strip_frontmatter(raw);
     let brief = body
         .lines()
@@ -141,7 +153,7 @@ pub fn parse_post_from_markdown(slug: &str, raw: &str) -> Post {
         title,
         brief,
         subtitle: None,
-        published_at: None,
+        published_at,
         updated_at: None,
         read_time_in_minutes: read_time.max(1),
         reaction_count: None,

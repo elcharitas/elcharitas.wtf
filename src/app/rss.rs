@@ -47,7 +47,10 @@ pub fn RSSPage(props: &RSSProps) -> Node {
                         <link>{&post.url}</link>
                         <guid>{&post.url}</guid>
                         <description>{&post.brief}</description>
-                        <pubDate>{&now}</pubDate>
+                        {when!(let Some(date) = post.published_at.as_deref()
+                            .and_then(|date| chrono::NaiveDate::parse_from_str(date, "%Y-%m-%d").ok()) =>
+                            <pubDate>{date.format("%a, %d %b %Y 00:00:00 GMT").to_string()}</pubDate>
+                        )}
                     </item>
                 })}
             </channel>

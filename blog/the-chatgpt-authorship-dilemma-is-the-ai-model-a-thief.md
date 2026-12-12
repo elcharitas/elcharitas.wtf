@@ -1,5 +1,6 @@
 ---
 title: "The ChatGPT Authorship Dilemma: Is the AI Model a Thief?"
+published_at: 2023-04-04
 datePublished: Tue Apr 04 2023 21:16:58 GMT+0000 (Coordinated Universal Time)
 cuid: clg2rgka2000509lcc8ov6yk8
 slug: the-chatgpt-authorship-dilemma-is-the-ai-model-a-thief

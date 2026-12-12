@@ -1,5 +1,6 @@
 ---
 title: "4 React Best practices in 2mins"
+published_at: 2022-08-26
 slug: 4-react-best-practices-in-2mins
 tags: react
 

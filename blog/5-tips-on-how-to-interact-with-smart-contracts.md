@@ -1,5 +1,6 @@
 ---
 title: "5 Tips on how to interact with Smart Contracts"
+published_at: 2023-04-04
 datePublished: Tue Apr 04 2023 11:48:14 GMT+0000 (Coordinated Universal Time)
 cuid: clg2756ld000009if794cd8qa
 slug: 5-tips-on-how-to-interact-with-smart-contracts

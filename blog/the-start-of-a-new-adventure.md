@@ -1,5 +1,6 @@
 ---
 title: "The start of a new adventure"
+published_at: 2023-09-25
 datePublished: Mon Sep 25 2023 12:16:03 GMT+0000 (Coordinated Universal Time)
 cuid: clmyur5s500010aif1vwyheci
 slug: the-start-of-a-new-adventure

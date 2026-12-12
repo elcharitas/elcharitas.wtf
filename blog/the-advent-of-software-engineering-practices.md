@@ -1,5 +1,6 @@
 ---
 title: "The Advent of Software Engineering Practices"
+published_at: 2022-12-08
 slug: the-advent-of-software-engineering-practices
 tags: engineering
 

@@ -89,7 +89,7 @@ pub fn HomePage() -> Node {
                     <div class="writing-list">
                         <a href="/essays/taking-the-bull-by-the-horn-with-hashnode-headless" class="writing-row"><time datetime="2023-10-31">"31 OCT 2023"</time><h3>"Taking the Bull by the Horn with Hashnode Headless"</h3><span class="writing-topic">"Web development"</span><span class="row-arrow" aria_hidden={true}>"↗"</span></a>
                         <a href="/essays/the-chatgpt-authorship-dilemma-is-the-ai-model-a-thief" class="writing-row"><time datetime="2023-04-04">"04 APR 2023"</time><h3>"The ChatGPT Authorship Dilemma: Is the AI Model a Thief?"</h3><span class="writing-topic">"Artificial intelligence"</span><span class="row-arrow" aria_hidden={true}>"↗"</span></a>
-                        <a href="/essays/improving-the-performance-of-python-backends" class="writing-row"><time datetime="2023-03-10">"10 MAR 2023"</time><h3>"Improving the Performance of Python Backends"</h3><span class="writing-topic">"Systems"</span><span class="row-arrow" aria_hidden={true}>"↗"</span></a>
+                        <a href="/essays/improving-the-performance-of-python-backends" class="writing-row"><time datetime="2022-12-08">"08 DEC 2022"</time><h3>"Improving the Performance of Python Backends"</h3><span class="writing-topic">"Systems"</span><span class="row-arrow" aria_hidden={true}>"↗"</span></a>
                     </div>
                 </section>
 

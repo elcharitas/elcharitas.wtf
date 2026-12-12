@@ -123,7 +123,7 @@ pub fn AdventuresPage() -> Node {
                     <p class="eyebrow">"Archive"</p>
                     <h1 class="mt-3 text-4xl md:text-5xl font-semibold text-zinc-950">"Timeline"</h1>
                     <p class="mt-4 text-base text-zinc-600 max-w-3xl leading-relaxed">
-                        "A decade of engineering milestones, product pivots, and experiments — in chronological order."
+                        "Engineering milestones, product pivots, and experiments, with the latest entries first."
                     </p>
                 </section>
 
@@ -134,7 +134,7 @@ pub fn AdventuresPage() -> Node {
                             .filter(|a| &a.year == year)
                             .collect();
 
-                        <div class="grid grid-cols-1 md:grid-cols-[90px_1fr] gap-4 md:gap-8">
+                        <div class="grid grid-cols-1 md:grid-cols-[90px_minmax(0,1fr)] gap-4 md:gap-8">
                             <div class="md:pt-4">
                                 <span class="text-2xl font-semibold text-zinc-950">{year.as_str()}</span>
                             </div>
@@ -145,9 +145,9 @@ pub fn AdventuresPage() -> Node {
                                         || adventure.title.contains("Joined")
                                         || adventure.title.contains("Started work");
 
-                                    <li class="grid grid-cols-[84px_1fr] gap-4 py-4 border-b border-zinc-900/10">
+                                    <li class="grid grid-cols-[84px_minmax(0,1fr)] gap-4 py-4 border-b border-zinc-900/10">
                                         <p class="text-xs text-zinc-500">{adventure.date.as_str()}</p>
-                                        <div>
+                                        <div class="min-w-0 break-words">
                                             <div class={format!("text-sm leading-relaxed {}",
                                                 if is_major { "text-zinc-950 font-medium" } else { "text-zinc-700" })}>
                                                 <div _dangerously_set_inner_html={markdown_to_html(&adventure.title, &Options::default())} />

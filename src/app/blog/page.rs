@@ -78,6 +78,12 @@ pub fn BlogPage(BlogProps { posts }: &BlogProps) -> Node {
                     </div>
                 </div>
 
+                {if posts.is_empty() {
+                    rsx! { <p role="status" class="text-sm text-zinc-600">"Essays are temporarily unavailable. Please try again later."</p> }
+                } else {
+                    rsx! { <></> }
+                }}
+
                 <div id="click_to_load_rows" class="garden-year-list">
                     {posts_by_year.iter().map(|(year, year_posts)| {
                         <section class="garden-year-group" data_year_group>
@@ -95,7 +101,7 @@ pub fn BlogPage(BlogProps { posts }: &BlogProps) -> Node {
                     })}
                 </div>
 
-                <script>{r#"
+                <script _dangerously_set_inner_html={r#"
                 (function(){
                   var q='',activeTag=null;
                   function filter(){
@@ -118,14 +124,14 @@ pub fn BlogPage(BlogProps { posts }: &BlogProps) -> Node {
                   }
                   document.querySelectorAll('[data-tag-filter]').forEach(function(pill){
                     pill.addEventListener('click',function(){
-                      activeTag=pill.getAttribute('data-tag-filter')||null;
+                      activeTag=(pill.getAttribute('data-tag-filter')||'').toLowerCase()||null;
                       setPill(pill);
                       filter();
                     });
                   });
                   setPill(document.querySelector('[data-tag-filter=""]'));
                 })();
-                "#}</script>
+                "#} />
             </div>
         </PageLayout>
     }

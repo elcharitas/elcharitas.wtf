@@ -1,5 +1,6 @@
 ---
 title: "What is OpenAI? 🤔"
+published_at: 2022-12-03
 slug: what-is-openai
 tags: ai
 

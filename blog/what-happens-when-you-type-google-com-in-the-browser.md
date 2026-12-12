@@ -1,5 +1,6 @@
 ---
 title: "What happens when you type google.com in the browser? 🤔"
+published_at: 2022-12-09
 slug: what-happens-when-you-type-google-com-in-the-browser
 tags: web-dev
 

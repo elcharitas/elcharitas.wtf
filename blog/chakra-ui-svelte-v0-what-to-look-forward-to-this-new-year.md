@@ -1,5 +1,6 @@
 ---
 title: "Chakra UI Svelte v0: What to look forward to this New Year"
+published_at: 2023-01-01
 slug: chakra-ui-svelte-v0-what-to-look-forward-to-this-new-year
 tags: open-source
 

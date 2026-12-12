@@ -1,5 +1,6 @@
 ---
 title: "Superpowered JavaScript Pure Functions 😇"
+published_at: 2022-12-05
 slug: superpowered-javascript-pure-functions
 tags: javascript
 

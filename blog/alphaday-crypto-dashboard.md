@@ -1,5 +1,6 @@
 ---
 title: "Alphaday Crypto Dashboard 🚀"
+published_at: 2022-12-05
 slug: alphaday-crypto-dashboard
 tags: web3
 

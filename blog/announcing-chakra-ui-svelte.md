@@ -1,5 +1,6 @@
 ---
 title: "Announcing Chakra UI Svelte"
+published_at: 2022-05-07
 slug: announcing-chakra-ui-svelte
 tags: open-source
 

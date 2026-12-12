@@ -106,10 +106,11 @@ impl ProjectsProps {
             });
         }
 
+        let has_next_page = !cached_projects.is_empty();
         Self {
             projects: cached_projects,
             cursor: Some("2".to_string()),
-            has_next_page: Some(true),
+            has_next_page: Some(has_next_page),
         }
     }
 }
@@ -187,14 +188,19 @@ pub fn ProjectsPage(
                         </section>
                     })}
                 </div>
+                {if projects.is_empty() {
+                    rsx! { <p role="status" class="text-sm text-zinc-600">"Projects are temporarily unavailable. Please try again later."</p> }
+                } else {
+                    rsx! { <></> }
+                }}
                 <ScrollCard intersect="@get('/projects/infinite_scroll')" />
 
-                <script>{r#"
+                <script _dangerously_set_inner_html={r#"
                 (function(){
                   var q='',activeTag=null;
                   function filter(){
                     var hasFilter=q||activeTag;
-                    var sc=document.querySelector('[data-intersect]');
+                    var sc=document.querySelector('[data-on-intersect]');
                     if(sc)sc.style.display=hasFilter?'none':'';
                     document.querySelectorAll('[data-searchtext]').forEach(function(el){
                       var text=(el.getAttribute('data-searchtext')||'').toLowerCase();
@@ -215,14 +221,14 @@ pub fn ProjectsPage(
                   }
                   document.querySelectorAll('[data-tag-filter]').forEach(function(pill){
                     pill.addEventListener('click',function(){
-                      activeTag=pill.getAttribute('data-tag-filter')||null;
+                      activeTag=(pill.getAttribute('data-tag-filter')||'').toLowerCase()||null;
                       setPill(pill);
                       filter();
                     });
                   });
                   setPill(document.querySelector('[data-tag-filter=""]'));
                 })();
-                "#}</script>
+                "#} />
             </div>
         </PageLayout>
     }

@@ -1,8 +1,9 @@
 use std::process::Command;
 
 fn main() {
-    // Rebuild if any component changes or global.css changes
+    // Page classes must also trigger Tailwind regeneration.
     println!("cargo:rerun-if-changed=src/components");
+    println!("cargo:rerun-if-changed=src/app");
     println!("cargo:rerun-if-changed=global.css");
 
     let status = Command::new("npx")

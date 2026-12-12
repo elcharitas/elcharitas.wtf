@@ -1,7 +1,7 @@
 use crate::shared::*;
 use momenta::prelude::*;
 
-fn format_published_date(published_at: &str) -> String {
+pub fn format_published_date(published_at: &str) -> String {
     chrono::NaiveDate::parse_from_str(published_at, "%Y-%m-%d")
         .map(|date| date.format("%b %d, %Y").to_string())
         .unwrap_or_else(|_| published_at.to_string())

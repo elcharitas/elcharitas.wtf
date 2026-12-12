@@ -162,7 +162,7 @@ pub async fn newsletter_send_handler(
         .get("authorization")
         .and_then(|v| v.to_str().ok())
         .unwrap_or("");
-    if !token.is_empty() && auth != format!("Bearer {token}") {
+    if token.is_empty() || auth != format!("Bearer {token}") {
         return axum::http::StatusCode::UNAUTHORIZED.into_response();
     }
     #[cfg(target_arch = "wasm32")]
@@ -175,7 +175,7 @@ pub async fn newsletter_get_handler() -> Response {
 }
 
 pub async fn newsletter_post_handler(headers: HeaderMap, body: String) -> Response {
-    let props = NewsletterSubscription::from_body(&body);
+    let mut props = NewsletterSubscription::from_body(&body);
     if !valid_csrf_token(&headers, &props) {
         return (
             StatusCode::FORBIDDEN,
@@ -184,28 +184,52 @@ pub async fn newsletter_post_handler(headers: HeaderMap, body: String) -> Respon
             .into_response();
     }
 
-    #[cfg(target_arch = "wasm32")]
-    if !props.email.is_empty() {
-        worker::console_log!("newsletter: handling subscription for {}", props.email);
-        let api_key = crate::shared::get_env("RESEND_API_KEY");
-        match crate::shared::get_newsletter_kv() {
-            None => worker::console_log!("newsletter: KV not available, skipping insert"),
-            Some(kv) => match kv.put(&format!("subscriber:{}", props.email), "1") {
-                Err(e) => worker::console_log!("newsletter: kv.put() error: {:?}", e),
-                Ok(builder) => match builder.execute().await {
-                    Ok(_) => worker::console_log!("newsletter: {} saved to KV", props.email),
-                    Err(e) => worker::console_log!("newsletter: kv.execute() error: {:?}", e),
-                },
-            },
-        }
-        if api_key.is_empty() {
-            worker::console_log!("newsletter: RESEND_API_KEY not set, skipping welcome email");
-        } else {
-            send_welcome_email(&props.email, &api_key).await;
-        }
+    props.email = props.email.trim().to_string();
+    let valid_email = props.email.split_once('@').is_some_and(|(local, domain)| {
+        !local.is_empty()
+            && !domain.is_empty()
+            && !domain.contains('@')
+            && !props.email.chars().any(char::is_whitespace)
+            && props.email.len() <= 254
+    });
+    if !valid_email {
+        return (StatusCode::BAD_REQUEST, "Enter a valid email address.").into_response();
     }
 
-    Html(NewsletterPage::render(&props).to_string()).into_response()
+    #[cfg(not(target_arch = "wasm32"))]
+    return (
+        StatusCode::SERVICE_UNAVAILABLE,
+        "Newsletter signup is temporarily unavailable. Please try again later.",
+    )
+        .into_response();
+
+    #[cfg(target_arch = "wasm32")]
+    {
+        let Some(kv) = crate::shared::get_newsletter_kv() else {
+            return (
+                StatusCode::SERVICE_UNAVAILABLE,
+                "Newsletter signup is temporarily unavailable. Please try again later.",
+            )
+                .into_response();
+        };
+        let saved = match kv.put(&format!("subscriber:{}", props.email), "1") {
+            Ok(builder) => builder.execute().await.is_ok(),
+            Err(_) => false,
+        };
+        if !saved {
+            return (
+                StatusCode::SERVICE_UNAVAILABLE,
+                "Your subscription could not be saved. Please try again later.",
+            )
+                .into_response();
+        }
+        let api_key = crate::shared::get_env("RESEND_API_KEY");
+        if !api_key.is_empty() {
+            send_welcome_email(&props.email, &api_key).await;
+        }
+
+        Html(NewsletterPage::render(&props).to_string()).into_response()
+    }
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -504,9 +528,9 @@ pub fn NewsletterPage(props: &NewsletterSubscription) -> Node {
                     else
                     <section class="page-heading max-w-3xl">
                         <p class="eyebrow">"Subscription confirmed"</p>
-                        <h2 class="mt-3 text-4xl md:text-5xl font-semibold text-zinc-950">"You're all set."</h2>
+                        <h1 class="mt-3 text-4xl md:text-5xl font-semibold text-zinc-950">"You're all set."</h1>
                         <p class="mt-4 text-base text-zinc-600 max-w-2xl leading-relaxed">
-                            "Thanks for subscribing! Check your email for a confirmation link. Your first newsletter will arrive next week."
+                            "Your subscription is saved. You'll receive new field notes by email."
                         </p>
                         <div class="mt-7 flex flex-wrap gap-5">
                             <a href="/essays" class="primary-link">"Read latest essays →"</a>
@@ -530,6 +554,25 @@ mod tests {
             HeaderValue::from_str(&format!("{CSRF_COOKIE_NAME}={nonce}")).unwrap(),
         );
         headers
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[tokio::test]
+    async fn rejects_unauthorized_newsletter_sends() {
+        use axum::{body::Body, http::Request};
+        use tower::ServiceExt;
+
+        for auth in [None, Some("Bearer "), Some("Bearer invalid-qa-token")] {
+            let mut request = Request::post("/newsletter/send");
+            if let Some(auth) = auth {
+                request = request.header(header::AUTHORIZATION, auth);
+            }
+            let response = crate::app::create_router()
+                .oneshot(request.body(Body::empty()).unwrap())
+                .await
+                .unwrap();
+            assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+        }
     }
 
     #[test]

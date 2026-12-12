@@ -1,5 +1,6 @@
 ---
 title: "Quirks of Decentralizing Traditional Finance"
+published_at: 2022-12-06
 slug: quirks-of-decentralizing-traditional-finance
 tags: web3
 

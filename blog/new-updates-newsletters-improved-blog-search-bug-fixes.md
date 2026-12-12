@@ -1,5 +1,6 @@
 ---
 title: "New Updates: Newsletters, Improved Blog Search, Bug Fixes"
+published_at: 2023-10-25
 datePublished: Wed Oct 25 2023 20:02:00 GMT+0000 (Coordinated Universal Time)
 cuid: clo66lxjw000c09lc3i1jc3ak
 slug: new-updates-newsletters-improved-blog-search-bug-fixes

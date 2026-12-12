@@ -1,5 +1,6 @@
 ---
 title: "How to Land a Remote Job? 🤔"
+published_at: 2022-09-23
 slug: how-to-land-a-remote-job
 tags: career
 

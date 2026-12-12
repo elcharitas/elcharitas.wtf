@@ -1,5 +1,6 @@
 ---
 title: "Developers, Light vs Dark Mode 💀"
+published_at: 2022-12-05
 slug: developers-light-vs-dark-mode
 tags: personal
 

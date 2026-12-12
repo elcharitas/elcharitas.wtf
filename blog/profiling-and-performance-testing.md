@@ -1,5 +1,6 @@
 ---
 title: "Profiling and Performance Testing 🤯"
+published_at: 2022-12-12
 slug: profiling-and-performance-testing
 tags: performance
 

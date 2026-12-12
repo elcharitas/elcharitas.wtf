@@ -1,5 +1,6 @@
 ---
 title: "Dev Retro 2022: The Most Important Lessons I Learned as a Developer"
+published_at: 2022-12-28
 slug: dev-retro-2022-the-most-important-lessons-i-learned-as-a-developer
 tags: personal
 

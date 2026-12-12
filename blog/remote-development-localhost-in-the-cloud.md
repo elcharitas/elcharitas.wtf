@@ -1,5 +1,6 @@
 ---
 title: "Remote Development: Localhost in the Cloud 🚀"
+published_at: 2022-07-19
 slug: remote-development-localhost-in-the-cloud
 tags: devops
 

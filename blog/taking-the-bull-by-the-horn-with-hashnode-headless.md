@@ -1,5 +1,6 @@
 ---
 title: "Taking the Bull by the horn with Hashnode Headless"
+published_at: 2023-10-31
 datePublished: Tue Oct 31 2023 00:51:05 GMT+0000 (Coordinated Universal Time)
 cuid: clodm4yeh000308mj06pkea2j
 slug: taking-the-bull-by-the-horn-with-hashnode-headless

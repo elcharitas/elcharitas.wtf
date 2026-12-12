@@ -1,5 +1,6 @@
 ---
 title: "Rediscovering React.memo 🤯"
+published_at: 2022-12-07
 slug: rediscovering-react-memo
 tags: react
 

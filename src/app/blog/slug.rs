@@ -1,9 +1,9 @@
-use crate::components::PageLayout;
+use crate::components::{PageLayout, article::format_published_date};
 use crate::requests::fetch_post_by_slug_from_github;
 use crate::shared::*;
 use axum::{
     extract::Path,
-    http::HeaderMap,
+    http::{HeaderMap, StatusCode},
     response::{Html, IntoResponse},
 };
 use comrak::{ExtensionOptions, Options, RenderOptions, markdown_to_html};
@@ -28,7 +28,12 @@ pub async fn blog_detail_handler(
     _headers: HeaderMap,
 ) -> impl IntoResponse {
     let props = BlogDetailProps::load(params.slug).await;
-    Html(BlogDetailPage::render(&props).to_string())
+    let status = if props.post.is_some() {
+        StatusCode::OK
+    } else {
+        StatusCode::NOT_FOUND
+    };
+    (status, Html(BlogDetailPage::render(&props).to_string()))
 }
 
 #[component]
@@ -72,10 +77,13 @@ pub fn BlogDetailPage(props: &BlogDetailProps) -> Node {
                         <article class="max-w-3xl mx-auto py-10 md:py-14">
                             <header class="mb-10 pb-8 border-b border-zinc-900/15">
                                 <a href="/essays" class="text-link text-xs">"← All essays"</a>
-                                <div class="flex items-center gap-3">
+                                <div class="flex flex-wrap items-center gap-3">
                                     <span class="eyebrow mt-7">
                                         {category}
                                     </span>
+                                    {when!(let Some(published_at) = &post.published_at =>
+                                        <time datetime={published_at} class="mt-7 text-xs text-zinc-500">{format_published_date(published_at)}</time>
+                                    )}
                                     <span class="mt-7 text-xs text-zinc-500">{format!("{} min read", post.read_time_in_minutes)}</span>
                                 </div>
                                 <h1 class="mt-4 text-4xl md:text-5xl font-semibold text-zinc-950 leading-tight tracking-[-0.035em]">
@@ -141,5 +149,67 @@ pub fn BlogDetailPage(props: &BlogDetailProps) -> Node {
                 }
             }}
         </PageLayout>
+    }
+}
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod tests {
+    use super::*;
+    use crate::app::rss::{RSSPage, RSSProps};
+    use crate::components::article::{Article, ArticleProps};
+    use crate::requests::parse_post_from_markdown;
+
+    #[test]
+    fn preserves_publication_dates_across_essay_views_and_feed() {
+        let entries: Vec<serde_json::Value> =
+            serde_json::from_str(include_str!("../../../blog/posts.json")).unwrap();
+        let mut posts = Vec::new();
+        for entry in entries {
+            let slug = entry["slug"].as_str().unwrap();
+            let date = entry["published_at"].as_str().unwrap();
+            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("blog")
+                .join(format!("{slug}.md"));
+            let raw = std::fs::read_to_string(path).unwrap();
+            let post = parse_post_from_markdown(slug, &raw);
+            assert_eq!(post.published_at.as_deref(), Some(date), "{slug}");
+
+            let page = BlogDetailPage::render(&BlogDetailProps {
+                post: Some(post.clone()),
+                slug: slug.to_string(),
+            })
+            .to_string();
+            let row = Article::render(&ArticleProps {
+                post: post.clone(),
+                show_read_more: true,
+            })
+            .to_string();
+            for html in [page, row] {
+                assert!(html.contains(&format!("datetime=\"{date}\"")), "{slug}");
+                assert!(html.contains(&format_published_date(date)), "{slug}");
+            }
+            posts.push(post);
+        }
+
+        let feed = RSSPage::render(&RSSProps { posts }).to_string();
+        assert!(feed.contains("Thu, 08 Dec 2022 00:00:00 GMT"));
+        assert!(feed.contains("Sat, 30 Apr 2022 00:00:00 GMT"));
+    }
+
+    #[test]
+    fn reads_legacy_dates_and_omits_unknown_dates() {
+        let legacy = "---\ntitle: Original essay\ndatePublished: Tue Oct 31 2023 00:51:05 GMT+0000 (Coordinated Universal Time)\n---\nEssay body.";
+        let post = parse_post_from_markdown("original", legacy);
+        assert_eq!(post.published_at.as_deref(), Some("2023-10-31"));
+
+        for raw in [
+            "Essay body.",
+            "---\npublished_at: invalid\n---\nEssay body.",
+        ] {
+            let post = parse_post_from_markdown("undated", raw);
+            assert!(post.published_at.is_none());
+            let feed = RSSPage::render(&RSSProps { posts: vec![post] }).to_string();
+            assert!(!feed.contains("<pubDate>"));
+        }
     }
 }

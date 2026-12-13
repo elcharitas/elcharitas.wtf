@@ -1,9 +1,10 @@
 ---
 title: "An order status needs a next action"
 published_at: "2024-06-30"
-status: draft
+status: published
 category: product
 read_time_in_minutes: 5
+slug: an-order-status-needs-a-next-action
 ---
 
 “Pending” tells the person handling an order that work remains. It does not explain whether a customer must pay, stock must become available, or someone must approve an assignment. Those conditions can share a badge while requiring entirely different actions.

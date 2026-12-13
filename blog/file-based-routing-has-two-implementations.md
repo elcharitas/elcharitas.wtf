@@ -1,9 +1,10 @@
 ---
 title: "File based routing has two implementations"
 published_at: "2026-02-28"
-status: draft
+status: published
 category: engineering
 read_time_in_minutes: 5
+slug: file-based-routing-has-two-implementations
 ---
 
 A typed API client can compile successfully and still request a URL the server does not serve. A filesystem router may derive one URL from a route file while a type generator describes another. Each implementation can look reasonable on its own; their disagreement breaks the client.

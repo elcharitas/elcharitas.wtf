@@ -1,9 +1,10 @@
 ---
 title: "Building Momenta from the renderer outward"
 published_at: "2025-06-22"
-status: draft
+status: published
 category: engineering
 read_time_in_minutes: 5
+slug: building-momenta-from-the-renderer-outward
 ---
 
 I want to write HTML-like pages in Rust without giving up Rust's type system. That is the starting point for [Momenta](https://github.com/elcharitas/momenta), which I’m building as I move my portfolio from Next.js. The shape of rendered output matters as much as the template syntax.

@@ -1,9 +1,10 @@
 ---
 title: "Running a local model means managing a process"
 published_at: "2026-08-31"
-status: draft
+status: published
 category: engineering
 read_time_in_minutes: 5
+slug: running-a-local-model-means-managing-a-process
 ---
 
 A local language model can finish downloading and still be unable to serve its first request. The file needs a process that can load it, enough memory for that process, and a readiness check before requests begin.

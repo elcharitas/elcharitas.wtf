@@ -1,9 +1,10 @@
 ---
 title: "Building a real site on your own Rust framework"
 published_at: "2024-10-05"
-status: draft
+status: published
 category: engineering
 read_time_in_minutes: 4
+slug: building-a-real-site-on-your-own-rust-framework
 ---
 
 A page can say “not found” while its HTTP status says success. The explanation looks right to a visitor, but software interpreting the response receives a different answer. Rendering content and returning the right protocol information are separate responsibilities.

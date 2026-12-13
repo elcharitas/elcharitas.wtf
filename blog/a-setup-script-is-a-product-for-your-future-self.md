@@ -1,9 +1,10 @@
 ---
 title: "A setup script is a product for your future self"
 published_at: "2025-01-10"
-status: draft
+status: published
 category: engineering
 read_time_in_minutes: 5
+slug: a-setup-script-is-a-product-for-your-future-self
 ---
 
 A setup script can reach its final line while its user still cannot start work. An installation may have failed earlier, a login may remain incomplete, or a new shell may not find the installed runtime. Finishing the command sequence and preparing a usable environment are different outcomes.

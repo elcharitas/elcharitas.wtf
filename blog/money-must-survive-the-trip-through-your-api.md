@@ -1,9 +1,10 @@
 ---
 title: "Money must survive the trip through your API"
 published_at: "2025-11-10"
-status: draft
+status: published
 category: engineering
 read_time_in_minutes: 5
+slug: money-must-survive-the-trip-through-your-api
 ---
 
 An amount can be correct in a database and wrong on a payment confirmation screen. Precision can disappear during serialization, client parsing, or formatting, even when storage preserves every digit.

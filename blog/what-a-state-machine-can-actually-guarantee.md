@@ -1,9 +1,10 @@
 ---
 title: "What a state machine can actually guarantee"
 published_at: "2026-12-12"
-status: draft
+status: published
 category: engineering
 read_time_in_minutes: 6
+slug: what-a-state-machine-can-actually-guarantee
 ---
 
 Two requests can read an approval record as pending before either saves a change. Both can then try to approve it. A rule that permits approval from the pending status does not, by itself, decide which request gets to perform the write.

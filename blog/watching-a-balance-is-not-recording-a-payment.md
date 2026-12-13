@@ -1,9 +1,10 @@
 ---
 title: "Watching a balance is not recording a payment"
 published_at: "2024-03-31"
-status: draft
+status: published
 category: engineering
 read_time_in_minutes: 5
+slug: watching-a-balance-is-not-recording-a-payment
 ---
 
 An account balance can rise by three without any single payment of three having arrived. Two balance readings reveal the net change, not the transfers that produced it.

@@ -1,5 +1,85 @@
 [
 	{
+		"slug": "what-a-state-machine-can-actually-guarantee",
+		"title": "What a state machine can actually guarantee",
+		"brief": "Two requests can read an approval record as pending before either saves a change.",
+		"read_time_in_minutes": 6,
+		"category": "engineering",
+		"published_at": "2026-12-12"
+	},
+	{
+		"slug": "running-a-local-model-means-managing-a-process",
+		"title": "Running a local model means managing a process",
+		"brief": "A local language model can finish downloading and still be unable to serve its first request.",
+		"read_time_in_minutes": 5,
+		"category": "engineering",
+		"published_at": "2026-08-31"
+	},
+	{
+		"slug": "moving-a-rust-website-to-workers",
+		"title": "Moving a Rust website to Workers",
+		"brief": "A Rust application can compile successfully while its deployment still serves an older WebAssembly bundle.",
+		"read_time_in_minutes": 5,
+		"category": "engineering",
+		"published_at": "2026-06-30"
+	},
+	{
+		"slug": "file-based-routing-has-two-implementations",
+		"title": "File based routing has two implementations",
+		"brief": "A typed API client can compile successfully and still request a URL the server does not serve.",
+		"read_time_in_minutes": 5,
+		"category": "engineering",
+		"published_at": "2026-02-28"
+	},
+	{
+		"slug": "money-must-survive-the-trip-through-your-api",
+		"title": "Money must survive the trip through your API",
+		"brief": "An amount can be correct in a database and wrong on a payment confirmation screen.",
+		"read_time_in_minutes": 5,
+		"category": "engineering",
+		"published_at": "2025-11-10"
+	},
+	{
+		"slug": "building-momenta-from-the-renderer-outward",
+		"title": "Building Momenta from the renderer outward",
+		"brief": "I want to write HTML-like pages in Rust without giving up Rust's type system.",
+		"read_time_in_minutes": 5,
+		"category": "engineering",
+		"published_at": "2025-06-22"
+	},
+	{
+		"slug": "a-setup-script-is-a-product-for-your-future-self",
+		"title": "A setup script is a product for your future self",
+		"brief": "A setup script can reach its final line while its user still cannot start work.",
+		"read_time_in_minutes": 5,
+		"category": "engineering",
+		"published_at": "2025-01-10"
+	},
+	{
+		"slug": "building-a-real-site-on-your-own-rust-framework",
+		"title": "Building a real site on your own Rust framework",
+		"brief": "A page can say “not found” while its HTTP status says success.",
+		"read_time_in_minutes": 4,
+		"category": "engineering",
+		"published_at": "2024-10-05"
+	},
+	{
+		"slug": "an-order-status-needs-a-next-action",
+		"title": "An order status needs a next action",
+		"brief": "“Pending” tells the person handling an order that work remains.",
+		"read_time_in_minutes": 5,
+		"category": "product",
+		"published_at": "2024-06-30"
+	},
+	{
+		"slug": "watching-a-balance-is-not-recording-a-payment",
+		"title": "Watching a balance is not recording a payment",
+		"brief": "An account balance can rise by three without any single payment of three having arrived.",
+		"read_time_in_minutes": 5,
+		"category": "engineering",
+		"published_at": "2024-03-31"
+	},
+	{
 		"slug": "taking-the-bull-by-the-horn-with-hashnode-headless",
 		"title": "Taking the Bull by the horn with Hashnode Headless",
 		"brief": "Sometime last year December, I began craving a way to effortlessly combine my portfolio and blog into one single app. This was a rather difficult task at the time. Luckily, Hashndoe had an API in WIP ",

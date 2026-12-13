@@ -1,9 +1,10 @@
 ---
 title: "Moving a Rust website to Workers"
 published_at: "2026-06-30"
-status: draft
+status: published
 category: engineering
 read_time_in_minutes: 5
+slug: moving-a-rust-website-to-workers
 ---
 
 A Rust application can compile successfully while its deployment still serves an older WebAssembly bundle. Successful compilation and verification of what the hosting platform executes are separate checks.

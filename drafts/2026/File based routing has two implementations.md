@@ -1,7 +1,6 @@
 ---
 title: "File based routing has two implementations"
-period: "2026-01/2026-02"
-drafted_at: "2026-12-13"
+published_at: "2026-02-28"
 status: draft
 category: engineering
 read_time_in_minutes: 5
@@ -9,7 +8,7 @@ read_time_in_minutes: 5
 
 A typed API client can compile successfully and still request a URL the server does not serve. A filesystem router may derive one URL from a route file while a type generator describes another. Each implementation can look reasonable on its own; their disagreement breaks the client.
 
-I started [Elysia Atlas](https://github.com/elcharitas/elysia-atlas) in January 2026 and [Elysia Treaty Docs](https://github.com/elcharitas/elysia-treaty-docs) the following month. Atlas loads route files and generates TypeScript declarations for their mounted routes. Treaty Docs reads exported application types to produce documentation and client examples. These tools need different descriptions of the same executable API to agree.
+I’m building [Elysia Atlas](https://github.com/elcharitas/elysia-atlas) and [Elysia Treaty Docs](https://github.com/elcharitas/elysia-treaty-docs). Atlas loads route files and generates TypeScript declarations for their mounted routes. Treaty Docs reads exported application types to produce documentation and client examples. These tools need different descriptions of the same executable API to agree.
 
 ## One file supplies several different paths
 
@@ -24,7 +23,7 @@ Consider an application with an `/api` route prefix and a generated declaration 
 
 The module import might resemble `./routes/users/[id]/index`. That is not the same string as the public URL. Brackets identify a dynamic segment in the filesystem convention, while the router uses a colon-prefixed parameter.
 
-Atlas's February routing code performs the URL transformation explicitly:
+Atlas performs the URL transformation explicitly:
 
 ```typescript
 const normalizeSeparators = (value: string) => value.replace(/\\/g, "/");
@@ -38,7 +37,7 @@ export const toRoutePath = (filePath: string, prefix = "/") =>
 
 The type generator performs a corresponding transformation when it describes the mounted route. If one includes `/api` and the other omits it, the generated client can describe a URL the runtime never registered.
 
-Windows paths expose another distinction. A backslash can separate filesystem directories, but it should not leak into the public URL. Atlas's February normalization work handled this difference between locating a module and naming an endpoint.
+Windows paths expose another distinction. A backslash can separate filesystem directories, but it should not leak into the public URL. Atlas normalizes separators to keep the difference between locating a module and naming an endpoint explicit.
 
 ## Generated declarations have a lifecycle
 
@@ -73,7 +72,7 @@ Treaty Docs examines exported Elysia types through TypeScript analysis. That rem
 
 An array type can expand into a structural description containing methods and symbols. Resolved unions can repeat members. Printing all of that detail can bury the response shape a client author needs to understand.
 
-The February updates to Treaty Docs addressed array formatting, duplicate union members, and parameters in generated client paths. The aim was to remove expansion noise while retaining alternatives that change how a caller writes code. A shorter type description is useful only when it preserves that meaning.
+Treaty Docs handles array formatting, duplicate union members, and parameters in generated client paths. The aim is to remove expansion noise while retaining alternatives that change how a caller writes code. A shorter type description is useful only when it preserves that meaning.
 
 The generated examples need the same care. A code sample that cannot compile against the exported application type does not become useful merely because its endpoint heading is correct.
 

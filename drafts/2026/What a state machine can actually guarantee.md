@@ -1,7 +1,6 @@
 ---
 title: "What a state machine can actually guarantee"
-period: "2026-11/2026-12"
-drafted_at: "2026-12-13"
+published_at: "2026-12-12"
 status: draft
 category: engineering
 read_time_in_minutes: 6
@@ -9,7 +8,7 @@ read_time_in_minutes: 6
 
 Two requests can read an approval record as pending before either saves a change. Both can then try to approve it. A rule that permits approval from the pending status does not, by itself, decide which request gets to perform the write.
 
-An approval record has a status, such as pending, approved, or rejected. A state machine describes which changes between those statuses are allowed and runs the checks associated with each action. I started [Continuant](https://github.com/elcharitas/continuant) in late November 2026 to put these rules in one place. Making the rules explicit also meant explaining where the library needs help from application storage and external services.
+An approval record has a status, such as pending, approved, or rejected. A state machine describes which changes between those statuses are allowed and runs the checks associated with each action. I’m building [Continuant](https://github.com/elcharitas/continuant) to put these rules in one place. Making the rules explicit also means explaining where the library needs help from application storage and external services.
 
 ## Approval rules and competing writes
 

@@ -1,7 +1,6 @@
 ---
 title: "A setup script is a product for your future self"
-period: "2025-01"
-drafted_at: "2026-12-13"
+published_at: "2025-01-10"
 status: draft
 category: engineering
 read_time_in_minutes: 5
@@ -9,7 +8,7 @@ read_time_in_minutes: 5
 
 A setup script can reach its final line while its user still cannot start work. An installation may have failed earlier, a login may remain incomplete, or a new shell may not find the installed runtime. Finishing the command sequence and preparing a usable environment are different outcomes.
 
-I started [Forger](https://github.com/elcharitas/forger) in January 2025 to make development setup consistent across my devices. Its scripts covered tool installation, shell and desktop configuration, account connection, and a container environment. Putting those tasks together also put their assumptions and failure paths into one workflow.
+I’m building [Forger](https://github.com/elcharitas/forger) to make development setup consistent across my devices. Its scripts cover tool installation, shell and desktop configuration, account connection, and a container environment. Putting those tasks together also brings their assumptions and failure paths into one workflow.
 
 ## A machine has starting conditions
 
@@ -38,7 +37,7 @@ The same reasoning applies to architecture, available permissions, and required 
 
 A package can exist while its user remains signed out. A signed-in host account can also remain inaccessible to a container. These are separate outcomes, even when all of them contribute to a working development environment.
 
-Forger's Compose configuration made some host configuration available through mounted directories:
+Forger's Compose configuration makes some host configuration available through mounted directories:
 
 ```yaml
 volumes:

@@ -1,15 +1,14 @@
 ---
 title: "Building Momenta from the renderer outward"
-period: "2025-05/2025-06"
-drafted_at: "2026-12-13"
+published_at: "2025-06-22"
 status: draft
 category: engineering
 read_time_in_minutes: 5
 ---
 
-I wanted to write HTML-like pages in Rust without giving up Rust's type system. That became the starting point for [Momenta](https://github.com/elcharitas/momenta) while I moved my portfolio from Next.js. The May and June 2025 implementation shows why the shape of rendered output mattered as much as the template syntax.
+I want to write HTML-like pages in Rust without giving up Rust's type system. That is the starting point for [Momenta](https://github.com/elcharitas/momenta), which I’m building as I move my portfolio from Next.js. The shape of rendered output matters as much as the template syntax.
 
-A template had to produce something a renderer could handle consistently. Elements, strings, conditional content, and lists could not remain unrelated special cases. Momenta represented them as an output tree whose individual items shared one type.
+A template needs to produce something a renderer can handle consistently. Elements, strings, conditional content, and lists cannot remain unrelated special cases. Momenta represents them as an output tree whose individual items share one type.
 
 ## A node gives different expressions a common result
 
@@ -77,7 +76,7 @@ Momenta's `Display` implementation turns the node tree into HTML. It writes elem
 
 Text, attribute values, comments, and raw HTML have different interpretation rules. Escaping suitable for a text node is not automatically a complete policy for an attribute. A renderer has to make those distinctions wherever it turns values into markup.
 
-The June implementation also exposes an inner-HTML path. That lets a caller supply structured markup instead of ordinary text, so its trust requirement differs from the normal text-rendering path. The application decides which content it trusts; the renderer needs to make clear which operation bypasses text escaping.
+Momenta also exposes an inner-HTML path. That lets a caller supply structured markup instead of ordinary text, so its trust requirement differs from the normal text-rendering path. The application decides which content it trusts; the renderer needs to make clear which operation bypasses text escaping.
 
 Keeping those rules in the rendering layer avoids asking every component author to invent a separate sanitising wrapper.
 
@@ -120,6 +119,6 @@ Momenta's node type stores event information differently depending on its WebAss
 
 Asynchronous resources have a similar distinction. A server request and a browser component have different lifetimes, even when both display a pending state. Reusing the output tree does not imply that both environments execute work in the same way.
 
-The portfolio became a useful consumer when it moved from Simple RSX to Momenta in June 2025. Layouts, navigation, optional content, and repeated cards exercised composition beyond an isolated counter. They gave the syntax a practical job and exposed the behaviour the rendering model needed to support.
+My portfolio now uses Momenta in place of Simple RSX. Layouts, navigation, optional content, and repeated cards exercise composition beyond an isolated counter. They give the syntax a practical job and expose the behaviour the rendering model needs to support.
 
 That is the order I would preserve: a coherent output representation, an explicit execution model, and then syntax that makes the common cases comfortable. Familiar punctuation is useful when the behaviour underneath it remains understandable.

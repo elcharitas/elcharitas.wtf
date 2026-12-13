@@ -1,7 +1,6 @@
 ---
 title: "Running a local model means managing a process"
-period: "2026-08"
-drafted_at: "2026-12-13"
+published_at: "2026-08-31"
 status: draft
 category: engineering
 read_time_in_minutes: 5
@@ -9,7 +8,7 @@ read_time_in_minutes: 5
 
 A local language model can finish downloading and still be unable to serve its first request. The file needs a process that can load it, enough memory for that process, and a readiness check before requests begin.
 
-I started [KiraLM](https://github.com/elcharitas/kiralm) in August 2026 as a local inference gateway. Its Rust CLI and daemon download GGUF model files, manage `llama-server` processes, and expose OpenAI- and Anthropic-compatible HTTP endpoints. Managing those processes became a substantial part of making the interface useful.
+I’m building [KiraLM](https://github.com/elcharitas/kiralm) as a local inference gateway. Its Rust CLI and daemon download GGUF model files, manage `llama-server` processes, and expose OpenAI- and Anthropic-compatible HTTP endpoints. Managing those processes is a substantial part of making the interface useful.
 
 ## Downloaded, loading, and ready are different conditions
 

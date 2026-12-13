@@ -1,7 +1,6 @@
 ---
 title: "Money must survive the trip through your API"
-period: "2025-11"
-drafted_at: "2026-12-13"
+published_at: "2025-11-10"
 status: draft
 category: engineering
 read_time_in_minutes: 5
@@ -9,7 +8,7 @@ read_time_in_minutes: 5
 
 An amount can be correct in a database and wrong on a payment confirmation screen. Precision can disappear during serialization, client parsing, or formatting, even when storage preserves every digit.
 
-In November 2025, I worked on how numeric values travelled through payment-related interfaces. Understanding the stored type was only part of the job. The conversions between layers also determined what the user saw and what a later request submitted.
+I’m working on how numeric values travel through payment-related interfaces. Understanding the stored type is only part of the job. The conversions between layers also determine what the user sees and what a subsequent request submits.
 
 ## An amount needs units as well as digits
 

@@ -1,7 +1,6 @@
 ---
 title: "Watching a balance is not recording a payment"
-period: "2024-03"
-drafted_at: "2026-12-13"
+published_at: "2024-03-31"
 status: draft
 category: engineering
 read_time_in_minutes: 5
@@ -9,7 +8,7 @@ read_time_in_minutes: 5
 
 An account balance can rise by three without any single payment of three having arrived. Two balance readings reveal the net change, not the transfers that produced it.
 
-In March 2024, I wrote a [Solana account watcher](https://github.com/elcharitas/solana-account-watch) that checked an account every half-second. When its balance increased, the script treated the difference as a deposit and attempted to transfer that amount elsewhere. This excerpt reads the current balance:
+I’ve written a [Solana account watcher](https://github.com/elcharitas/solana-account-watch) that checks an account every half-second. When its balance increases, the script treats the difference as a deposit and attempts to transfer that amount elsewhere. This excerpt reads the current balance:
 
 ```typescript
 const updatedAccountInfo = await connection.getAccountInfo(
@@ -24,7 +23,7 @@ That is enough to observe a change. Matching an invoice or recording a payment n
 
 Suppose an account rises from 10 units to 13 between reads. One incoming transfer could explain it. So could several incoming transfers, or a larger incoming transfer combined with an outgoing one. The balance difference cannot distinguish those cases or establish which invoice should receive credit.
 
-The watcher's log message makes another assumption. It prints the watched account after “From,” although that address identifies the account receiving observation, not evidence of the sender. The original increase-detection branch shows both the message and the outgoing action:
+The watcher's log message makes another assumption. It prints the watched account after “From,” although that address identifies the account receiving observation, not evidence of the sender. The increase-detection branch shows both the message and the outgoing action:
 
 ```typescript
 if (currentBalance > previousBalance) {

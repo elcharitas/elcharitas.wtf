@@ -1,7 +1,6 @@
 ---
 title: "Moving a Rust website to Workers"
-period: "2026-06"
-drafted_at: "2026-12-13"
+published_at: "2026-06-30"
 status: draft
 category: engineering
 read_time_in_minutes: 5
@@ -9,21 +8,21 @@ read_time_in_minutes: 5
 
 A Rust application can compile successfully while its deployment still serves an older WebAssembly bundle. Successful compilation and verification of what the hosting platform executes are separate checks.
 
-In June 2026, I added Cloudflare Workers support to [my Rust website](https://github.com/elcharitas/elcharitas.wtf) and moved essays toward repository-managed Markdown. The work changed how requests entered the application, how it fetched content, and how source files became an executable deployment artifact.
+I’ve added Cloudflare Workers support to [my Rust website](https://github.com/elcharitas/elcharitas.wtf) and moved essays toward repository-managed Markdown. This changes how requests enter the application, how it fetches content, and how source files become an executable deployment artifact.
 
 ## A server process and a Worker have different owners
 
 A native web server commonly starts a process, creates its asynchronous runtime, and binds a listener. A Cloudflare Worker receives requests through an execution interface supplied by the platform. The application still returns HTTP responses, but it no longer owns the same startup and listening steps.
 
-Adding a Worker entry point therefore did not settle every integration question. Requests and responses still needed translation between the host interface and the site's routing code. Page selection and rendering could remain shared where their behaviour stayed the same; host-specific translation needed its own place.
+Adding a Worker entry point does not settle every integration question. Requests and responses still need translation between the host interface and the site's routing code. Page selection and rendering can remain shared where their behaviour stays the same; host-specific translation needs its own place.
 
-This made dependency selection important. The site's Cargo manifest separated WebAssembly dependencies from native dependencies such as Tokio and filesystem-serving support. Default features in a library can assume a native TLS stack, threads, or operating-system facilities that do not apply to the Worker target in the same way.
+This made dependency selection important. The site's Cargo manifest separates WebAssembly dependencies from native dependencies such as Tokio and filesystem-serving support. Default features in a library can assume a native TLS stack, threads, or operating-system facilities that do not apply to the Worker target in the same way.
 
 A useful build check exercises each intended target configuration. Disabling functionality until WebAssembly compilation succeeds would not establish that the release includes the capabilities the website needs.
 
 ## Outbound HTTP needs its own implementation
 
-The website fetches project information and essay content over HTTP. I used a shared `http_get_text` function with target-specific implementations so page code did not need to know which host sent the request:
+The website fetches project information and essay content over HTTP. I’m using a shared `http_get_text` function with target-specific implementations so page code does not need to know which host sends the request:
 
 ```rust
 #[cfg(target_arch = "wasm32")]
@@ -61,7 +60,7 @@ Successful content, an unsuccessful HTTP status, and malformed content exercise 
 
 ## The essay index changed its update policy
 
-The essay list comes from `blog/posts.json`, an index of post metadata. The first repository-managed version embedded that file during compilation. Its fetch function began with this line:
+The essay list comes from `blog/posts.json`, an index of post metadata. I first embedded that file during compilation. The fetch function began with this line:
 
 ```rust
 let json = include_str!("../blog/posts.json");
@@ -69,7 +68,7 @@ let json = include_str!("../blog/posts.json");
 
 An embedded index changes with the built application. That avoids a network request to discover the essay list, but an index update requires another build and release.
 
-A later version fetched the index from GitHub at runtime:
+The site now fetches the index from GitHub at runtime:
 
 ```rust
 pub async fn fetch_all_posts() -> Vec<Post> {

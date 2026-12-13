@@ -7,11 +7,13 @@ category: engineering
 read_time_in_minutes: 5
 ---
 
-[Momenta](https://github.com/elcharitas/momenta) grew out of my move from Next.js to Rust for my portfolio. I wanted HTML-like templates while retaining Rust’s type system. The May and June 2025 implementation shows how the node model shaped the API above it.
+I wanted to write HTML-like pages in Rust without giving up Rust's type system. That became the starting point for [Momenta](https://github.com/elcharitas/momenta) while I moved my portfolio from Next.js. The May and June 2025 implementation shows why the shape of rendered output mattered as much as the template syntax.
 
-## Start with the value a template produces
+A template had to produce something a renderer could handle consistently. Elements, strings, conditional content, and lists could not remain unrelated special cases. Momenta represented them as an output tree whose individual items shared one type.
 
-The renderer starts with one output type:
+## A node gives different expressions a common result
+
+Momenta's HTML renderer uses a `Node` enum for items in that tree:
 
 ```rust
 pub enum Node {
@@ -27,9 +29,9 @@ pub enum Node {
 }
 ```
 
-A component, element, conditional branch, and list can all produce nodes. The renderer handles their common representation instead of maintaining a separate path for every syntax feature.
+An element contains its children. Text contributes content. A fragment groups nodes without introducing an HTML wrapper, and an empty node contributes nothing. A component can therefore return the same output type as an ordinary element or conditional branch.
 
-Conversions make ordinary Rust values usable in templates. Strings become text, vectors become fragments, and an absent option becomes an empty node:
+Conversions make Rust values usable inside templates. For example, this conversion turns an optional value into either its corresponding node or an empty node:
 
 ```rust
 impl<T> From<Option<T>> for Node
@@ -45,15 +47,15 @@ where
 }
 ```
 
-For a navigation list, a fragment contributes items directly inside the `ul` without adding a wrapper. An absent optional entry contributes no node. Those behaviours follow from the representation.
+That matters for a navigation list with an optional entry. The absent entry produces no node, while a fragment can contribute several list items directly inside a `ul`. The application does not need an extra `div` just to accommodate a conditional expression.
 
-Convenience still has a cost model. The historical iterator conversion collects values into nodes before producing a fragment. Accepting an iterator does not imply lazy output. Measure that allocation if large lists become important.
+Convenient syntax still has a cost. Momenta's iterator-to-node conversion collects values before producing a fragment. Accepting an iterator does not make output lazy. If a large list becomes expensive, the allocation and rendering work need measurement rather than an assumption based on the call's appearance.
 
-## Familiar syntax still needs Rust semantics
+## HTML-like syntax still follows Rust's rules
 
-HTML-like syntax makes the page structure easier to recognise, but the expressions inside it still obey Rust's ownership and lifetime rules. A component that borrows a title has different constraints from one that owns it. A closure that handles an event may need to outlive the scope that created it. Familiar punctuation does not remove those decisions.
+Expressions inside a template retain Rust's ownership and lifetime requirements. A component that borrows a title has different constraints from one that owns it. An event-handler closure may need to outlive the function that created it.
 
-Components use a small contract: declared props in, node out.
+The component contract makes input and output explicit:
 
 ```rust
 pub trait Component {
@@ -65,23 +67,23 @@ pub trait Component {
 }
 ```
 
-Convenient conversions can make valid calls shorter while moving errors into generated code. Judge the API by how clearly it explains an invalid expression as well as how little syntax a valid expression needs.
+The macro can make a component call pleasant to read, but it still has to preserve that contract. Extra conversions may shorten valid calls while moving mistakes into generated code, where an error becomes harder to understand.
 
-Exercise a wrong prop type, a moved borrowed value, and an unmatched tag. They cross different boundaries; diagnostics should identify the relevant one.
+Invalid examples reveal this problem. A wrong prop type, a moved borrowed value, and an unmatched tag fail for different reasons. Useful diagnostics point to the relevant source expression instead of making every mistake look like a failure inside macro expansion.
 
-## Serialization is a separate correctness problem
+## Rendering requires rules for each output context
 
-The renderer’s `Display` implementation writes elements and attributes, sanitises text, renders fragments without wrappers, and emits nothing for an empty node.
+Momenta's `Display` implementation turns the node tree into HTML. It writes elements and attributes, sanitises text, renders fragments without wrappers, and emits nothing for an empty node.
 
-Text, attributes, comments, and explicitly supplied HTML are different output contexts. Appropriate text escaping does not automatically provide a complete policy for every context. A renderer needs to decide where values become plain content and where an API intentionally accepts already structured markup.
+Text, attribute values, comments, and raw HTML have different interpretation rules. Escaping suitable for a text node is not automatically a complete policy for an attribute. A renderer has to make those distinctions wherever it turns values into markup.
 
-The June implementation also has an inner-HTML path. That capability bypasses normal text rendering and needs an explicit trust contract.
+The June implementation also exposes an inner-HTML path. That lets a caller supply structured markup instead of ordinary text, so its trust requirement differs from the normal text-rendering path. The application decides which content it trusts; the renderer needs to make clear which operation bypasses text escaping.
 
-Define output-context rules in the renderer. The application decides which content it trusts and whether to expose raw HTML; it should not need a separate sanitising wrapper around every component.
+Keeping those rules in the rendering layer avoids asking every component author to invent a separate sanitising wrapper.
 
-## State introduces time into the model
+## Reactive values introduce execution order
 
-Reactive state adds execution order to the node model. The signal runtime tracks scopes, dependencies, effects, and pending renders. Its pending-render loop is explicit:
+Momenta represents a changing value as a signal. Its runtime tracks which parts of an interface read each signal and schedules them for rendering again when necessary. The pending-render loop makes that scheduling explicit:
 
 ```rust
 fn process_pending_renders() {
@@ -106,24 +108,18 @@ fn process_pending_renders() {
 }
 ```
 
-A signal read establishes a dependency; a write makes dependent work eligible to run again. The runtime must coordinate writes during rendering, effects that schedule work, and dependencies a scope no longer uses.
+A signal read creates a dependency between a value and a rendering scope. A write can make that scope eligible to run again. The runtime must also handle changes made during rendering, side effects that schedule more work, and dependencies a scope no longer uses.
 
-The pending queue gives that coordination a boundary. Dependency tracking alone does not establish a performance advantage; workload and repeated work still need measurement.
+The queue gives this coordination a place to happen. It does not establish a performance advantage on its own. The amount of repeated work, update frequency, and allocation patterns still depend on the application.
 
-Document which reads establish dependencies, when effects run, and what a write during rendering does. Application authors need those rules to avoid accidental feedback loops.
+For an application author, the immediate need is an understandable execution model: which reads establish dependencies, when effects run, and what happens after a write during rendering. Those rules explain how to avoid accidental feedback loops.
 
-## Server output and browser interaction diverge
+## Server HTML and browser interaction do different work
 
-The node type stores event information differently according to the WebAssembly feature. Server HTML cannot carry a Rust event closure into the browser by itself.
+Momenta's node type stores event information differently depending on its WebAssembly feature configuration. A server can serialize a button into HTML, but the resulting string cannot carry a Rust closure into the browser by itself.
 
-Asynchronous resources also need a target-specific execution policy. A server request and a browser component have different lifetimes, even when they share a pending-state representation.
+Asynchronous resources have a similar distinction. A server request and a browser component have different lifetimes, even when both display a pending state. Reusing the output tree does not imply that both environments execute work in the same way.
 
-Keep the reusable node model separate from browser event attachment and server response construction. Then a missing capability has an identifiable boundary.
+The portfolio became a useful consumer when it moved from Simple RSX to Momenta in June 2025. Layouts, navigation, optional content, and repeated cards exercised composition beyond an isolated counter. They gave the syntax a practical job and exposed the behaviour the rendering model needed to support.
 
-## A small consumer can guide the next abstraction
-
-My portfolio gave Momenta an immediate consumer. It contained navigation, repeated cards, page layouts, optional content, and data-driven lists. Those are ordinary interface requirements, which made them useful tests of whether the rendering model reduced application friction.
-
-In June 2025, the site moved from Simple RSX to Momenta. It exercised layouts, lists, optional content, and repeated cards, providing a consumer beyond an isolated counter.
-
-Build the representation first, define its execution model, and then improve the syntax. Otherwise, familiar punctuation can conceal behaviour that the library has not made coherent.
+That is the order I would preserve: a coherent output representation, an explicit execution model, and then syntax that makes the common cases comfortable. Familiar punctuation is useful when the behaviour underneath it remains understandable.

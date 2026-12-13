@@ -4,28 +4,16 @@ period: "2026-11/2026-12"
 drafted_at: "2026-12-13"
 status: draft
 category: engineering
-read_time_in_minutes: 5
+read_time_in_minutes: 6
 ---
 
-Two requests can both pass a state check and still compete to approve the same record. The graph describes a valid transition; storage decides which write takes effect.
+Two requests can read an approval record as pending before either saves a change. Both can then try to approve it. A rule that permits approval from the pending status does not, by itself, decide which request gets to perform the write.
 
-I started [Continuant](https://github.com/elcharitas/continuant) in late November 2026 to declare business lifecycles and their requirements in code. The design needs a precise boundary between what the engine enforces and what the application supplies.
+An approval record has a status, such as pending, approved, or rejected. A state machine describes which changes between those statuses are allowed and runs the checks associated with each action. I started [Continuant](https://github.com/elcharitas/continuant) in late November 2026 to put these rules in one place. Making the rules explicit also meant explaining where the library needs help from application storage and external services.
 
-A graph can reject an undeclared transition. It cannot make an arbitrary database write atomic or undo an external request. Those guarantees require cooperation from storage and providers.
+## Approval rules and competing writes
 
-## Begin with the business lifecycle
-
-Model states that matter to callers. An approval can be pending, approved, or rejected. An external payment also needs a representation for an uncertain outcome.
-
-A timeout does not establish rejection. If the provider accepted the request, retrying as a new operation can repeat its effect. Keep uncertainty visible until evidence resolves it.
-
-Continuant constrains progression through state declaration order. The application must choose explicit states and events that fit that model rather than assume every graph shape works.
-
-## The storage write has its own acceptance boundary
-
-Two callers can read the same pending record and both pass an earlier graph check. Storage still needs conditional acceptance to prevent competing writes from both reporting success.
-
-The public approval example keeps that condition inside `save`:
+In this example from Continuant, `rows` holds approval records in memory. The `approve` event permits a change from `pending` to `approved`, while `authorize` restricts the action to a reviewer. The `save` callback performs the write:
 
 ```typescript
 import { defineMachine } from "continuant";
@@ -58,23 +46,25 @@ const approved = await reviews.send({
 });
 ```
 
-The source check in the writer protects a different boundary from the graph check. A database adapter needs an equivalent conditional write or suitable isolation.
+The condition inside `save` matters. An earlier read may have found a pending record, but that observation can become stale before a write. The callback checks the current status again and returns without writing if it no longer matches the expected source status, `from`.
 
-Return the actual accepted record. Constructing an object that resembles the intended result can make postconditions inspect a result the database never stored.
+This example uses a synchronous in-memory map. A database-backed application needs equivalent protection at its own write boundary, through a conditional update or suitable transaction isolation. Checking a status before issuing an unconditional database update would leave time for another request to change the record.
 
-## A postcondition needs evidence
+The callback must also return the record it actually stored. Returning a newly constructed object after storage rejected the update would tell Continuant that a transition succeeded when it did not.
 
-A callback that returns `true` because a handler set `transferAllowed` verifies a decision flag. It does not establish that the destination balance increased.
+## A successful callback is not proof of the business result
 
-A transfer postcondition needs the relevant persisted balances before and after the write, observed within a coherent execution boundary.
+A postcondition is a check of what must hold after an action. Its value depends on what it examines. If a transfer handler returns `transferAllowed: true`, checking that flag proves only that the handler reported permission. It does not prove that money moved between accounts.
 
-If another operation can change those facts between reads without suitable isolation, the predicate may describe no single execution. Callback names cannot make unstable reads consistent.
+A check of the transfer itself needs the source and destination balances before and after the write. It can then establish whether the source decreased and the destination increased by the requested amount. Those observations must belong to a coherent transaction; unrelated reads taken while other transfers run may not describe one operation.
 
-## Failure does not imply rollback
+Continuant can order and evaluate the declared checks. The application supplies the stored facts those checks examine. A stronger predicate cannot compensate for observations that do not establish the claimed result.
 
-If a writer changes a map and a later postcondition fails, throwing does not restore the map. Likewise, a library cannot undo a database statement that has already committed. The application’s transaction must cover the writes and checks that must succeed together.
+## A failed check needs somewhere to roll back
 
-The payment example owns that transaction boundary explicitly:
+Suppose a callback changes an in-memory map and a later check throws. The exception reports failure, but it does not restore the map. The same applies to a database statement that has already committed.
+
+The project's payment example gives the application an explicit transaction wrapper around a Bun SQLite connection:
 
 ```typescript
 async function transaction<Value>(db: Database, work: (tx: Database) => Promise<Value>) {
@@ -90,21 +80,23 @@ async function transaction<Value>(db: Database, work: (tx: Database) => Promise<
 }
 ```
 
-A successful machine lifecycle can still precede database commit. Schedule notifications that depend on durable data after the surrounding transaction commits. Required audit writes need the same atomic relationship as the business write.
+Writes and checks inside `work` share this transaction. A failure reaches the catch block, which rolls back instead of committing. The wrapper belongs to the application because the application owns the database connection and transaction policy.
 
-## A retry needs the identity of an intention
+This distinction also affects notifications and audit records. A required audit write needs an atomic relationship with the business write. A notification that announces committed data must wait for the surrounding transaction to commit. Completion of a library callback is not automatically completion of that transaction.
 
-An idempotency key identifies a logical command; its fingerprint binds the key to that command’s meaning. Reusing the key with different input needs a conflict policy.
+## A repeated request needs its original result
 
-Preserve the original accepted result. Returning the row’s current state can differ after another command changes it, and does not necessarily satisfy the original retry contract.
+A caller can lose a response after an action succeeds. To recognise a retry, the application needs a stable command identifier, often called an idempotency key. A fingerprint of the command's input ties that identifier to what the caller originally requested.
 
-Store command completion atomically with the business write. Otherwise, the change can commit without its completion record, or completion can claim a change that failed.
+Reusing the identifier with different input must not silently return an unrelated completion. Reusing it with the same input should follow the original command's completion policy. That may require preserving its accepted result rather than returning a record another action has since changed.
 
-## External effects require reconciliation
+The command's completion record and business write need to commit together. Otherwise, a successful write can remain unrecorded as a completed command, leaving a retry free to repeat it.
 
-An external provider sits outside the database transaction. If it accepts a request and its response disappears, reconcile the original operation before deciding whether another call is safe.
+## A payment timeout leaves an unanswered question
 
-The public payment example models that failure with a provider fixture that preserves its receipt and then loses the response:
+An external payment provider cannot join an ordinary application database transaction. If it accepts a charge and its response disappears, rolling back local data does not undo the charge.
+
+Continuant's payment example reproduces that situation with a local provider fixture. The fixture stores a receipt before throwing an error to simulate a lost response:
 
 ```typescript
 const receipts = new Map<string, EffectOutcome<string>>();
@@ -123,10 +115,8 @@ const provider: Provider = {
 };
 ```
 
-Recovery uses the same operation identity to find the recorded outcome. A real provider integration needs documented idempotency and lookup semantics; the fixture establishes only the protocol exercised by this example.
+A later lookup through `find` can retrieve the receipt using the same operation key. Recovery therefore investigates the original charge instead of immediately issuing a new one. A real integration needs a provider with documented support for the idempotency and lookup behaviour it relies on.
 
-Keep the effect lifecycle distinct from the business lifecycle. The effect tracks execution ownership and recovery; the business state explains what the outcome means to the caller.
+The order and provider operation also need different records. An order status explains the outcome to the customer, including when payment remains uncertain. An operation record tracks the attempt and the information needed to recover it. One does not replace the other.
 
-Check the integration across restart: accept provider work, lose its response, recreate the application, reconcile the original operation, and persist the business outcome. A graph test cannot verify those storage and provider relationships.
-
-The engine enforces declared requirements within its execution boundary. Conditional storage writes, transactions, stable observations, and provider reconciliation make that guarantee applicable to the real system.
+This is the useful limit of a state-machine library's guarantee. Continuant can enforce declared transitions and checks. Conditional database writes, transactions, meaningful observations, and provider reconciliation connect those rules to what the application actually stores and does.

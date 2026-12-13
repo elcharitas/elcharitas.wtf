@@ -4,34 +4,26 @@ period: "2026-06"
 drafted_at: "2026-12-13"
 status: draft
 category: engineering
-read_time_in_minutes: 4
+read_time_in_minutes: 5
 ---
 
-The Rust build can pass while the platform still runs an older WebAssembly bundle. Source correctness and the artifact that serves a request need their own checks.
+A Rust application can compile successfully while its deployment still serves an older WebAssembly bundle. Successful compilation and verification of what the hosting platform executes are separate checks.
 
-In June 2026, I added Cloudflare Workers support to [my Rust website](https://github.com/elcharitas/elcharitas.wtf) and moved essays toward repository-managed Markdown. The migration changed execution, outbound HTTP, build artifacts, and the content lifecycle.
+In June 2026, I added Cloudflare Workers support to [my Rust website](https://github.com/elcharitas/elcharitas.wtf) and moved essays toward repository-managed Markdown. The work changed how requests entered the application, how it fetched content, and how source files became an executable deployment artifact.
 
-## The entry point exposes the first assumption
+## A server process and a Worker have different owners
 
-A native server process creates its runtime and binds a listener. A Worker receives requests through the host platform’s execution interface. Both return HTTP responses, but they do not own the same lifecycle.
+A native web server commonly starts a process, creates its asynchronous runtime, and binds a listener. A Cloudflare Worker receives requests through an execution interface supplied by the platform. The application still returns HTTP responses, but it no longer owns the same startup and listening steps.
 
-The Worker entry point was the start. Request and response adaptation still had to agree with the application’s routing and asynchronous work.
+Adding a Worker entry point therefore did not settle every integration question. Requests and responses still needed translation between the host interface and the site's routing code. Page selection and rendering could remain shared where their behaviour stayed the same; host-specific translation needed its own place.
 
-Share page selection and rendering where their contracts remain the same. Keep host-specific request translation at the adapter boundary.
+This made dependency selection important. The site's Cargo manifest separated WebAssembly dependencies from native dependencies such as Tokio and filesystem-serving support. Default features in a library can assume a native TLS stack, threads, or operating-system facilities that do not apply to the Worker target in the same way.
 
-## Cargo features are part of the deployment design
+A useful build check exercises each intended target configuration. Disabling functionality until WebAssembly compilation succeeds would not establish that the release includes the capabilities the website needs.
 
-The June manifest separates WebAssembly dependencies from native dependencies. Native facilities include Tokio and filesystem serving; the Worker target needs a different feature selection.
+## Outbound HTTP needs its own implementation
 
-Default dependency features can assume a native TLS stack, threads, or operating-system facilities. A native build does not establish that the same selection suits WebAssembly.
-
-Keep conditional compilation around host-specific capabilities rather than spreading it through every page.
-
-Compile both intended target configurations. Disabling features until the target compiles is insufficient if the release configuration needs those capabilities.
-
-## Outbound HTTP belongs at an adapter boundary
-
-The fetch adapter illustrates the boundary. These functions from the migration return text through one interface while using the host’s HTTP facility:
+The website fetches project information and essay content over HTTP. I used a shared `http_get_text` function with target-specific implementations so page code did not need to know which host sent the request:
 
 ```rust
 #[cfg(target_arch = "wasm32")]
@@ -61,19 +53,23 @@ async fn http_get_text(url: &str) -> Option<String> {
 }
 ```
 
-The common `Option<String>` return type also loses detail. Callers that replace `None` with an empty string can confuse an unavailable source with an empty content collection. Preserve failure information where that distinction affects the product.
+The Worker implementation uses the platform's fetch interface. The native implementation uses Reqwest. Both return `Option<String>`, which keeps callers independent of those transport details.
 
-Check a successful response, an unsuccessful status, and malformed content. Those separately exercise the transport, failure mapping, and parser.
+That common return type also removes information. `None` can represent several failures, and a caller that replaces it with an empty string can mistake an unavailable source for an empty collection. Whether that fallback is acceptable depends on what the page promises to show.
 
-## Content moved through two different lifecycles
+Successful content, an unsuccessful HTTP status, and malformed content exercise different parts of the path. The first checks retrieval, the second checks failure mapping, and the third checks the parser. One successful homepage request cannot establish all three behaviours.
 
-The first repository-managed version embedded the index during compilation. Its fetch function began with:
+## The essay index changed its update policy
+
+The essay list comes from `blog/posts.json`, an index of post metadata. The first repository-managed version embedded that file during compilation. Its fetch function began with this line:
 
 ```rust
 let json = include_str!("../blog/posts.json");
 ```
 
-Later, the site retrieved the index at runtime:
+An embedded index changes with the built application. That avoids a network request to discover the essay list, but an index update requires another build and release.
+
+A later version fetched the index from GitHub at runtime:
 
 ```rust
 pub async fn fetch_all_posts() -> Vec<Post> {
@@ -87,22 +83,18 @@ pub async fn fetch_all_posts() -> Vec<Post> {
 }
 ```
 
-An embedded index changes with a build; a remote index changes independently but adds a network dependency. If the index and essay bodies come from different revisions, the listing can disagree with the detail pages.
+Now the essay list can change independently of the deployed binary, but discovery depends on GitHub being reachable. It also becomes possible for an index request and a body request to observe different content revisions.
 
-Validate the relationship between index entries and files. A Markdown file without an entry can be absent from the listing; an entry without a body can send readers to missing content.
+For example, a newly listed essay may not be available through the body request yet. A file can also exist without a matching index entry and remain absent from the listing. A repository gives the content version history; it does not automatically make separate reads observe one consistent publication.
 
-## The build artifact is part of the application
+The important design choice is how much inconsistency the site accepts and how it explains unavailable content. An index entry with a missing body represents a broken publication relationship. A request for an unknown slug is an ordinary missing-resource request, even if both eventually show a similar error page.
 
-The platform executes WebAssembly and its JavaScript glue, not Rust source. The target can compile while deployment configuration still points at an older generated bundle.
+## Generated output belongs in the release path
 
-Trace the build from source through bindings and entry-point adjustments to the exact file the platform will execute. The declared build must reproduce that artifact.
+Cloudflare executes WebAssembly and JavaScript glue produced by the build. The Rust source is not the final artifact. A build can succeed while configuration still points to older generated output, and a manual change to generated output can disappear on the next build.
 
-A local fix in generated output is also fragile if the next source build removes it. Keep the source and artifact lifecycle consistent.
+The release path therefore has to connect source compilation, binding generation, any entry-point adjustments, and the exact file the platform executes. Reproducing that artifact from the declared build is part of establishing what will run.
 
-## Verify the requests people actually make
+This is also why request-level verification matters after the build. The homepage, an essay, an unknown slug, an asset, RSS, and the sitemap exercise different response paths. Their status codes and content types matter alongside their visible text.
 
-Follow the website’s actual requests: homepage, essay detail, unknown slug, assets, RSS, and sitemap. Check status and content type as well as body text.
-
-An index entry with an unavailable body is a broken publication relationship. An unknown slug is an ordinary missing-resource request. The pages may look similar, but diagnosis needs the distinction.
-
-Follow metadata into RSS too. HTML can remain readable while a missing date or URL changes the feed’s meaning. A successful homepage alone cannot verify the migration.
+Metadata needs attention across those outputs too. HTML may remain readable when a date or URL disappears, while RSS loses information a feed reader needs. The migration is understandable when each of these relationships has a clear owner: host adaptation, content retrieval, publication consistency, and artifact generation.

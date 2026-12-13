@@ -4,18 +4,16 @@ period: "2026-08"
 drafted_at: "2026-12-13"
 status: draft
 category: engineering
-read_time_in_minutes: 4
+read_time_in_minutes: 5
 ---
 
-A model can finish downloading and still be unable to serve its first request. It needs a running process, enough memory, and evidence that startup completed.
+A local language model can finish downloading and still be unable to serve its first request. The file needs a process that can load it, enough memory for that process, and a readiness check before requests begin.
 
-I started [KiraLM](https://github.com/elcharitas/kiralm) in August 2026 as a local inference gateway. Its Rust CLI and daemon download GGUF models, manage `llama-server` processes, and expose API surfaces for existing clients.
+I started [KiraLM](https://github.com/elcharitas/kiralm) in August 2026 as a local inference gateway. Its Rust CLI and daemon download GGUF model files, manage `llama-server` processes, and expose OpenAI- and Anthropic-compatible HTTP endpoints. Managing those processes became a substantial part of making the interface useful.
 
-The gateway must coordinate startup across callers, protect active requests from eviction, and explain when capacity prevents loading another model.
+## Downloaded, loading, and ready are different conditions
 
-## Availability has several meanings
-
-The supervisor declares the lifecycle explicitly:
+KiraLM uses a process supervisor to track each model's runtime. That supervisor records whether a model is unloaded, starting, ready, shutting down, or failed:
 
 ```rust
 pub enum LifecycleState {
@@ -27,31 +25,35 @@ pub enum LifecycleState {
 }
 ```
 
-Requests arriving during loading need a defined waiting or rejection policy. A process identifier alone does not establish readiness.
+A request arriving during `Loading` cannot assume that a process identifier means inference is ready. It needs a defined response: wait for startup, share work already underway, or receive a clear rejection.
 
-A startup failure and a later process exit also require different recovery. The downloaded file can remain intact while its runtime fails.
+Failure also needs a specific meaning. A process that fails during startup has never been ready. A process that exits after serving requests interrupts an existing runtime. In either case, the downloaded model file may remain intact, so downloading it again is not automatically the right recovery.
 
-## Concurrent requests need one loading decision
+These distinctions let the interface explain what a user is waiting for instead of displaying the same loading indicator for every delay.
 
-Suppose two requests arrive for the same unloaded model. If each request independently decides to start a process, both can consume memory and compete for the same intended runtime. The fact that each handler checked “not loaded” does not make their combined behaviour correct.
+## Two startup decisions can compete for one budget
 
-The supervisor separates model-specific locks from an admission lock. One coordinates work on a model; the other coordinates models competing for shared capacity.
+Two requests for the same unloaded model can both decide to start it if they check independently. A per-model lock coordinates that startup work so the requests do not each act on the same earlier observation.
 
-Two different models can each fit against the same initial budget while their combined demand does not. The second admission decision must observe the first reservation. Per-model locks alone cannot protect that relationship.
+Different models create another problem. Two model estimates might each fit against the same initial memory budget while their combined demand does not. Coordinating requests only by model identifier leaves those decisions unrelated.
 
-Startup failure must release or reconcile the reservation. A caller that stops waiting should not accidentally destroy shared startup work another caller needs.
+KiraLM therefore separates model-specific locks from an admission lock. The admission lock coordinates decisions about the memory capacity shared across models. A later startup decision must account for capacity already committed to earlier work.
 
-## A request should hold a runtime lease
+Failure handling belongs to this coordination too. If startup fails, the recorded runtime and capacity accounting need to reflect that failure. A request that stops waiting should not accidentally cancel startup work another request still needs.
 
-The supervisor exposes an engine lease and tracks active requests. The lease connects the runtime’s eviction eligibility to the work using it.
+## A request needs to retain its use of a model
 
-Hold that claim through the response body’s useful lifetime. Sending headers does not finish a token stream; releasing the lease early can permit eviction underneath it.
+A timestamp cannot establish that a model is idle. A request may begin after the supervisor inspects an activity timestamp but before it completes an eviction decision.
 
-Verify this by keeping a stream open while requesting another model that requires eviction. The stream must retain its runtime claim. If no eligible model can free enough capacity, apply the defined waiting or rejection policy. Stream completion should then change eligibility.
+KiraLM represents a request's use of a runtime through an engine lease. The supervisor tracks active uses, and releasing a lease updates that activity information. This connects eviction eligibility to work that actually depends on the process.
 
-## Memory admission is a policy with uncertainty
+For streaming responses, the lease needs to cover the response body's useful lifetime. Sending HTTP headers does not finish token generation. Releasing the lease at that point could make the model appear idle while the client still consumes its output.
 
-Admission compares loaded-model bytes and the incoming estimate against total memory minus headroom:
+A useful check holds a stream open while another model requests enough memory to require eviction. The existing stream should retain its runtime claim. If no other model is eligible for removal, the new request must follow the defined waiting or rejection policy. Finishing the stream should then change eligibility.
+
+## A memory estimate supports a policy, not a physical limit
+
+Before starting another model, KiraLM compares its estimate plus loaded-model bytes against a budget that excludes memory reserved for the rest of the workstation:
 
 ```rust
 pub fn check_admission(
@@ -70,17 +72,15 @@ pub fn check_admission(
 }
 ```
 
-This is an estimate-based admission policy, not a bound on process memory. Context size, runtime allocations, and other processes still affect the machine.
+The reserved amount is headroom for the operating system and other applications. With eight GiB total and two GiB reserved, the model budget is six GiB. Four GiB already assigned leaves two; a three-GiB estimate exceeds that by one.
 
-With eight GiB total and two GiB reserved, the policy has a six-GiB model budget. Four GiB already assigned leaves two; a three-GiB model exceeds that by one. That arithmetic does not claim the operating system reports exactly two GiB available.
+That calculation explains an admission decision. It does not establish that the operating system reports exactly two GiB available, or that the new process can never exceed its estimate. Context size, runtime allocations, and other processes still affect actual memory use.
 
-Headroom protects the workstation’s other work. Maximising residency while making the developer’s machine unusable would defeat the product’s purpose.
+The user also needs to understand why loading failed. A model that cannot fit under the configured policy presents a different choice from one temporarily blocked by active work. The first may require a smaller model; the second may require waiting.
 
-Explain whether rejection means the model cannot fit under the policy or that active work temporarily occupies capacity. Those conditions suggest different next steps.
+## Eviction begins with eligibility
 
-## Eviction must respect work and intent
-
-Recency ranks eviction candidates only after eligibility checks. KiraLM excludes active, hot, and non-ready models before sorting:
+Least-recently-used eviction orders candidates by when they last served work. Before applying that order, KiraLM excludes models with active requests, models marked to remain loaded through the `hot` flag, and models that are not ready:
 
 ```rust
 pub fn lru_eviction_order(
@@ -99,14 +99,14 @@ pub fn lru_eviction_order(
 }
 ```
 
-Draining separates stopping new work from finishing existing work. New requests should not acquire a runtime the supervisor has started removing.
+The supervisor first determines which processes it may remove, then ranks those candidates by recency. An old model with an active request is not interchangeable with an old idle model.
 
-Manual unload and automatic eviction should respect the same ownership rules. Otherwise, one control can interrupt work another path protects.
+Shutdown also takes time. A draining state can stop new work while existing requests finish, rather than making a runtime appear absent as soon as removal begins. Manual unload and automatic eviction need consistent rules about this ownership.
 
-## Compatibility includes failure behaviour
+## Client compatibility includes waiting and failure
 
-Compatible endpoint names are only part of a client contract. Request fields, response structure, streaming, cancellation, and errors also determine whether the client works.
+Familiar endpoint names help existing clients connect, but streaming, cancellation, response structure, and errors determine whether those clients can actually work. A cold-model delay, a memory rejection, and an invalid request need different explanations.
 
-Map lifecycle outcomes accurately. A cold-model delay, memory rejection, and malformed request are different failures for a client that cannot inspect the local supervisor.
+Repeated child-process failures need a limit as well. KiraLM's supervisor has a restart policy so retry decisions have one owner instead of becoming an implicit loop in every caller.
 
-Bound automatic restarts and report exhaustion. The August supervisor has a restart policy so repeated child failures do not require an implicit retry loop in every caller.
+The local inference interface depends on these relationships between files, processes, memory, and requests. Generating tokens is only useful once the gateway can explain which runtime owns the work and what happens when that runtime cannot continue.

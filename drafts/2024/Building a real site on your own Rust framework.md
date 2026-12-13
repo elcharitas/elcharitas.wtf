@@ -7,15 +7,13 @@ category: engineering
 read_time_in_minutes: 4
 ---
 
-A missing page can look right and still tell a crawler that the request succeeded. Rendering the explanation and returning the correct HTTP status are separate responsibilities.
+A page can say “not found” while its HTTP status says success. The explanation looks right to a visitor, but software interpreting the response receives a different answer. Rendering content and returning the right protocol information are separate responsibilities.
 
-In September 2024, I began rebuilding [my personal website in Rust](https://github.com/elcharitas/elcharitas.wtf) using [Ngyn](https://github.com/ngyn-rs/ngyn), the framework I was developing. The first version combined Ngyn’s Shuttle integration with Hypertext for rendering.
+In September 2024, I began rebuilding [my personal website in Rust](https://github.com/elcharitas/elcharitas.wtf) using [Ngyn](https://github.com/ngyn-rs/ngyn), the framework I was developing. The first version combined Ngyn's Shuttle integration with Hypertext for rendering. Navigation, static assets, shared layouts, and error responses gave those layers a practical job together.
 
-Navigation, missing-page behaviour, shared layouts, static assets, and changing content arrived together. Their interactions gave the framework a test that an isolated route could not provide.
+## Routing has to distinguish pages from assets
 
-## An application connects the isolated features
-
-The entry point registered application routes and then a wildcard route for static files:
+The site's entry point registered application routes and then a wildcard route for static files:
 
 ```rust
 #[shuttle_runtime::main]
@@ -31,40 +29,40 @@ async fn main() -> ShuttleNgyn {
 }
 ```
 
-Each answer affects more than routing syntax. A missing image should not become an unrelated HTML page. A missing page should carry the right response status. A navigation link should point to a route the application actually serves. A framework can offer a convenient handler API while still leaving these relationships unclear.
+A request now needed an appropriate destination. An image path should produce its asset or a missing-resource response, rather than an unrelated HTML page. A missing page should preserve its status while showing an explanation. Navigation links should lead to routes the application actually serves.
 
-If an ordinary requirement repeatedly forces application code around an abstraction, investigate the framework boundary. If the framework already exposes the needed behaviour, fix the application’s composition.
+These relationships do not appear in a demonstration that only returns a string from one handler. A framework can make that handler convenient while leaving the application to work around awkward response conversion or fallback behaviour.
 
-Keep application-specific policy in the site. Add framework capability when the same friction appears across independent consumers.
+The useful distinction is between an application policy and a framework limitation. The site owns its page structure and content. If ordinary requests repeatedly force code around a framework abstraction, that friction may belong in the framework. Repetition unique to one website does not automatically justify a new public API.
 
-## The handler is a contract with the server
+## A handler connects application work to a response
 
-During the same period, Ngyn gained asynchronous handlers, asynchronous middleware, and redirect handlers. Each changes how application code participates in a request.
+During the same period, Ngyn gained asynchronous handlers, asynchronous middleware, and redirect handlers. Each affects how application code participates in handling a request.
 
-An asynchronous handler needs to retain values across await points and turn its result into a response. Shared state needs an appropriate lifetime. Compiler errors expose those constraints, but the API should make their relationship understandable.
+An asynchronous request handler may retain values across await points before returning a response. Shared state needs an appropriate lifetime, and the server integration needs to understand the returned value. Rust exposes those constraints through its types, but an ergonomic API still has to make their relationship understandable.
 
-Middleware must define execution order and whether it can stop or continue the request. Without that contract, logging and authentication depend on trial and error.
+Middleware adds execution around the handler, such as logging or an authentication check. Its order and its ability to stop or continue the request need a clear contract. Otherwise, the application author discovers important behaviour through trial and error.
 
-## Rendering belongs to a different layer
+A complete request exercises these interactions more usefully than syntax alone. A redirect, an early rejection, or a page requiring asynchronous data each tests a different relationship between application code and the server.
 
-Ngyn handled requests; Hypertext described HTML. The application composed the two. That kept the framework independent of a particular template model.
+## HTML rendering cannot choose an HTTP status
 
-For example, the same shared layout can surround a normal page and a missing-page explanation. Their rendering structure may be almost identical, but their HTTP meanings differ. The normal page should return success; the missing page needs a missing-resource status. A renderer cannot decide that distinction from the heading text. The application must carry the status alongside the body and preserve both when constructing the response. That small case tests whether the integration keeps presentation and protocol meaning connected.
+Ngyn handled requests while Hypertext described HTML. The application composed the two, leaving the framework independent of a particular template model.
 
-Navigation and layouts belong in reusable presentation code. Page-specific content belongs with the page. The server needs a response body and protocol information, rather than knowledge of every component.
+A shared layout can surround both a normal page and a missing-page explanation. Their markup may look almost identical, but the normal page needs a success status and the missing page needs a missing-resource status. A renderer cannot infer that protocol decision from the heading text.
 
-A wrapper helps when it names a stable concept such as a page response. A wrapper that only conceals repeated conversions can hide friction that belongs in the framework API.
+The application therefore needs to carry the intended status alongside the rendered body. Navigation and reusable layouts belong in presentation code, while the server needs the resulting body and response information. Understanding every component should not be a requirement for delivering the page.
 
-## Check another application
+A wrapper can help when it names that stable relationship, such as a page response containing status and content. A wrapper that merely conceals repeated conversions can instead hide friction that the underlying API should address.
 
-A framework designed around one site can fit that site while imposing awkward assumptions elsewhere. Check a JSON endpoint, a form submission, and a streamed response before generalising the site’s design.
+## One site cannot represent every consumer
 
-As the framework author, I can repair an abstraction immediately. Another developer may have to work around it or wait for a release. Documentation and compatibility decisions must account for that difference.
+Using my own site shortened the feedback cycle: I could encounter a requirement, adjust the framework, and return to the application. Another developer may have to work around the same limitation or wait for a release. That difference matters when judging whether an escape hatch is acceptable.
 
-## Maintenance tests the public API again
+A framework can also fit its author's site too closely. A JSON endpoint, a form submission, and a streamed response place different demands on request handling. They provide useful checks before treating a site-specific design as a general solution.
 
-The early site depended on Ngyn’s development branch. That shortened iteration but coupled the application to ongoing changes. A stable release or pinned development dependency makes reproduction easier when the application needs stability.
+The early website depended on Ngyn's development branch. That made iteration convenient but coupled application behaviour to ongoing framework changes. A stable release or pinned development dependency gives an application a more reproducible relationship when it needs stability.
 
-Verify the composition through observable requests: the expected page status, an asset’s content type, a redirect, and a missing resource. These checks provide different evidence from tests of internal traits or macro expansion.
+The practical checks follow the composition users encounter: page status, asset content type, redirects, and missing resources. They establish something different from tests of internal traits or macro expansion.
 
-The application must remain free to disagree with the framework. Changing a reasonable website requirement to make the API look complete would remove the feedback that makes this exercise useful.
+The site is useful as feedback only while its requirements can expose a real disagreement. Changing a reasonable website requirement to make the framework look complete would remove the evidence needed to improve the API.

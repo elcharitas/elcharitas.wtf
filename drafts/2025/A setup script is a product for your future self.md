@@ -4,18 +4,16 @@ period: "2025-01"
 drafted_at: "2026-12-13"
 status: draft
 category: engineering
-read_time_in_minutes: 4
+read_time_in_minutes: 5
 ---
 
-A setup script can reach its final line while its user still cannot start work. An earlier installation may have failed, a login may be incomplete, or the new shell may not find the installed runtime.
+A setup script can reach its final line while its user still cannot start work. An installation may have failed earlier, a login may remain incomplete, or a new shell may not find the installed runtime. Finishing the command sequence and preparing a usable environment are different outcomes.
 
-I started [Forger](https://github.com/elcharitas/forger) in January 2025 to make development setup consistent across my devices. The scripts installed tools, configured the shell and desktop, connected accounts, and prepared a container environment.
+I started [Forger](https://github.com/elcharitas/forger) in January 2025 to make development setup consistent across my devices. Its scripts covered tool installation, shell and desktop configuration, account connection, and a container environment. Putting those tasks together also put their assumptions and failure paths into one workflow.
 
-The next run starts from whatever the first attempt left behind. Recovery therefore belongs in the setup design from the beginning.
+## A machine has starting conditions
 
-## Define the supported machine first
-
-The script explicitly rejects unsupported platforms before changing the machine:
+Forger's setup script checks for macOS before making changes:
 
 ```bash
 if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -30,15 +28,17 @@ else
 fi
 ```
 
-For example, a profile path that contains a fixed username makes sense on one device and becomes a hidden dependency elsewhere. The desired action is to configure the current user's shell. The implementation should derive the appropriate location from that supported context, or ask for it explicitly when the choice is ambiguous.
+That check gives the script a clear response to an unsupported platform. It does not cover every machine-specific assumption. A shell-profile path containing a fixed username, for example, ties configuration to one device even when both devices run macOS.
 
-State the supported operating system, architecture, permissions, and categories of changes. Check essential prerequisites before starting.
+The desired operation is to configure the current user's shell. Deriving that user's profile location or requesting it explicitly makes the operation clearer than treating a path from the author's machine as a universal destination.
 
-## Installation and identity are different jobs
+The same reasoning applies to architecture, available permissions, and required tools. Stating those starting conditions lets a setup tool stop before a later command fails for an unrelated-looking reason.
 
-Installing software, connecting an account, and granting a container access are separate tasks. A successful package installation does not establish that authentication or resource access works.
+## Installing a tool does not connect an account
 
-Forger’s Compose configuration mounted host configuration into the container. This excerpt shows the access boundary:
+A package can exist while its user remains signed out. A signed-in host account can also remain inaccessible to a container. These are separate outcomes, even when all of them contribute to a working development environment.
+
+Forger's Compose configuration made some host configuration available through mounted directories:
 
 ```yaml
 volumes:
@@ -50,11 +50,17 @@ volumes:
   - ~/Workspace:/workspace
 ```
 
-The `ro` flag prevents modification through a mount. It does not prevent reading. Choose access according to the capability the container needs, such as an agent connection or an explicit login, instead of assuming read-only means isolated.
+The `ro` flag makes those mounts read-only. It prevents changes through the mount, but the container can still read the files. Read-only access therefore still exposes the mounted identity information.
 
-## Repetition should be an ordinary case
+A setup workflow needs to know which capability the container requires. An agent connection, selected configuration, or an explicit login may provide that capability without exposing the same collection of host files. The appropriate choice follows from the actual development workflow.
 
-The original script appends configuration as part of a sequence of installations. Rerunning after a later failure can repeat an earlier append:
+Separating installation from account connection also improves recovery. The setup tool can report a failed login while retaining the completed installation status.
+
+## The second run starts from a partially changed machine
+
+A person often reruns setup because a later stage failed. Earlier changes remain, so the second run no longer starts from the original machine state.
+
+Forger appends some shell configuration as part of its sequence. This excerpt shows how a successful append can happen again on a repeated run:
 
 ```bash
 if [ -d ~/Workspace/scripts ]; then
@@ -64,32 +70,28 @@ else
 fi
 ```
 
-Give each stage a completion condition. Check executable versions, manage one identifiable shell section, and distinguish an absent checkout from an existing checkout with local work.
+A repeatable setup stage needs a way to recognise its own completed work. Package setup can inspect the required executable and version. Shell setup can manage an identifiable section. The repository stage can distinguish an absent directory from a checkout containing local changes.
 
-An interrupted run should report which stages completed, where it stopped, and which stage can safely run again. Reaching the final line is insufficient evidence of readiness.
+These checks let an interrupted run report what completed, where it stopped, and which stage can resume safely. Without them, the user must reconstruct the outcome by reading commands and inspecting the machine manually.
 
-## Consistency requires a policy for change
+## Current tools and fixed dependencies are different goals
 
-Forger updates and upgrades packages. That aims at current tooling, which differs from reproducing a fixed environment. Two machines running the same script on different days can receive different versions.
+Forger updates and upgrades packages. That supports a preference for current workstation tooling, but two devices running the same script on different days can receive different versions.
 
-Separate workstation capabilities from project dependencies. The workstation provides the shell, editor, package manager, and container runtime. Each project owns the versions and services its behaviour depends on.
+A project that needs a fixed runtime version has another requirement. The workstation can provide a shell, editor, package manager, and container runtime, while the project defines the versions and services its behaviour depends on. Separating those responsibilities makes an upgrade easier to investigate.
 
-Containers still depend on host paths, permissions, networking, and architecture. Record those relationships rather than treating the image as a complete description of the environment.
+A container image does not describe every host relationship either. Paths, permissions, networking, and architecture still cross into the environment. Recording those assumptions helps explain why an image behaves differently on another machine.
 
-## Preferences need a different recovery path
+## Preferences change an existing workflow
 
-Dock position, Finder settings, shell plugins, and editor choices change an existing user’s workflow. Keep preferences separate from installing development capabilities.
+Dock position, Finder settings, shell plugins, and editor choices may be useful personal defaults. They can also replace choices on a machine that already contains work. Preparing development capabilities does not inherently require applying every desktop preference.
 
-Restoring a preference requires its previous value. Preserve what a stage replaces, or describe the change as a reset without promising an undo operation.
+Reversing a preference change requires its previous value. A stage that does not preserve that value cannot honestly promise to restore the original configuration. Global Git settings deserve particular attention because an editor or push default can affect every repository on the machine.
 
-Global Git configuration deserves particular care because it affects every repository. An editor choice and a push default have different consequences from a project-local setting.
+## Readiness needs evidence from useful work
 
-## Verify readiness through useful work
+A short verification task can establish more than a list of installed packages. A fresh shell must find the selected tools, a sample project must run its intended verification command, and the container must see the expected workspace.
 
-Check readiness with a small task: open a fresh shell, resolve the expected tools, enter a sample project, and verify workspace access in the container. These checks should match the capability the setup promises.
+Failure messages can then identify the missing capability. “Could not start the container runtime” describes a different situation from “The repository contains local changes.” One requires recovery; the other requires preserving existing work.
 
-“Could not start the container runtime” identifies a failed capability. “The repository contains local changes” identifies a condition to preserve. Both help the user recover without inspecting every command.
-
-Record the setup definition’s revision and selected versions so differences between machines have a basis the user can inspect.
-
-Forger’s next useful improvement would be safer repetition and clearer recovery. Adding more applications would not solve an interrupted run whose outcome the user cannot explain.
+Recording the setup definition's revision and selected versions provides a basis for comparing machines. That is more useful than declaring them identical because they ran the same file. Forger's most valuable next improvement would be clearer completion and safer repetition, rather than a longer list of applications to install.

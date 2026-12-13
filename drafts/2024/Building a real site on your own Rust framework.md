@@ -65,4 +65,4 @@ The early website depended on Ngyn's development branch. That made iteration con
 
 The practical checks follow the composition users encounter: page status, asset content type, redirects, and missing resources. They establish something different from tests of internal traits or macro expansion.
 
-The site is useful as feedback only while its requirements can expose a real disagreement. Changing a reasonable website requirement to make the framework look complete would remove the evidence needed to improve the API.
+The site is useful as feedback only while its requirements can expose a disagreement. Changing a reasonable website requirement to make the framework look complete would remove the evidence needed to improve the API.

@@ -94,9 +94,9 @@ The command's completion record and business write need to commit together. Othe
 
 ## A payment timeout leaves an unanswered question
 
-An external payment provider cannot join an ordinary application database transaction. If it accepts a charge and its response disappears, rolling back local data does not undo the charge.
+If a payment provider accepts a charge and its response disappears, rolling back the application's database transaction does not undo the charge.
 
-Continuant's payment example reproduces that situation with a local provider fixture. The fixture stores a receipt before throwing an error to simulate a lost response:
+In Continuant's payment example, the provider stores a receipt before throwing an error to simulate a lost response:
 
 ```typescript
 const receipts = new Map<string, EffectOutcome<string>>();
@@ -115,7 +115,7 @@ const provider: Provider = {
 };
 ```
 
-A later lookup through `find` can retrieve the receipt using the same operation key. Recovery therefore investigates the original charge instead of immediately issuing a new one. A real integration needs a provider with documented support for the idempotency and lookup behaviour it relies on.
+A later lookup through `find` can retrieve the receipt using the same operation key. Recovery therefore investigates the original charge instead of immediately issuing a new one.
 
 The order and provider operation also need different records. An order status explains the outcome to the customer, including when payment remains uncertain. An operation record tracks the attempt and the information needed to recover it. One does not replace the other.
 

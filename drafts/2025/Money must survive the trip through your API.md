@@ -9,7 +9,7 @@ read_time_in_minutes: 5
 
 An amount can be correct in a database and wrong on a payment confirmation screen. Precision can disappear during serialization, client parsing, or formatting, even when storage preserves every digit.
 
-In November 2025, I worked on how numeric values travelled through payment-related interfaces. Understanding the stored type was only part of the job. The conversions between layers also determined what the user saw and what a later request submitted. The examples below use invented values and a simplified contract.
+In November 2025, I worked on how numeric values travelled through payment-related interfaces. Understanding the stored type was only part of the job. The conversions between layers also determined what the user saw and what a later request submitted.
 
 ## An amount needs units as well as digits
 
@@ -54,7 +54,7 @@ An empty string, a localized amount, scientific notation, and an integer are all
 
 For non-negative integer minor units, one canonical form uses decimal digits without whitespace, grouping separators, or a plus sign. A signed balance and a strictly positive payment request need different acceptance rules even if both travel as strings.
 
-This illustrative parser accepts that narrow non-negative form and returns an exact integer:
+This parser accepts that non-negative form and returns an exact integer:
 
 ```typescript
 function parseMinor(value: string): bigint {

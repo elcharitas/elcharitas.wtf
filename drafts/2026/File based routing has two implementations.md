@@ -57,7 +57,7 @@ const autoloadedRoutesType =
 
 This generated declaration gives TypeScript a module list that a runtime directory scan cannot supply on its own. It also creates another file that can become stale. Adding a route to the server does not help a client whose declaration still describes yesterday's route tree.
 
-Generation therefore needs an agreed place in development and verification. A development command can refresh declarations as files change. A verification command can regenerate them and detect differences. Atlas also sorts filenames before generating output, so unrelated filesystem ordering does not obscure real route changes.
+Generation therefore needs an agreed place in development and verification. A development command can refresh declarations as files change. A verification command can regenerate them and detect differences. Atlas also sorts filenames before generating output, so unrelated filesystem ordering does not obscure route changes.
 
 Atlas casts the loaded application to the generated type. That cast relies on the relationship between discovery, registration, and generation; it does not independently prove that those operations agree.
 

@@ -58,7 +58,7 @@ An incorrect label matters even when the subtraction is right. A support view bu
 
 The script moves the detected amount from the watched account to a holding account. That operation is a sweep. After attempting it, the loop assigns the pre-transfer observation to `previousBalance`, retaining a baseline from before its own action.
 
-This illustrative sequence leaves fees out to isolate that baseline issue:
+Ignoring fees, the baseline changes as follows:
 
 | Step | Account balance | Watcher's baseline |
 | --- | ---: | ---: |
@@ -90,7 +90,7 @@ The watcher's RPC connection uses `confirmed` commitment. Solana's [balance RPC]
 
 A product built around account observation can distinguish “detected” from “available.” Detection means it observed a relevant transaction. Availability means the transaction meets the product's settlement policy. Its backend needs to retain the reason a payment remains waiting, even if the interface keeps those labels short.
 
-Submission, confirmation, and local recording also remain separate events. A successful RPC call does not establish that a subsequent database write succeeded. A database row does not establish that an external transfer settled. Each statement needs evidence from the operation it describes.
+Submission, confirmation, and recording in the application database also remain separate events. A successful RPC call does not establish that a subsequent database write succeeded. A database row does not establish that an external transfer settled. Each statement needs evidence from the operation it describes.
 
 ## Quiet activity and stopped observation look alike without monitoring
 

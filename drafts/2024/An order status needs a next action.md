@@ -9,7 +9,7 @@ read_time_in_minutes: 5
 
 “Pending” tells the person handling an order that work remains. It does not explain whether a customer must pay, stock must become available, or someone must approve an assignment. Those conditions can share a badge while requiring entirely different actions.
 
-In June 2024, I worked on operational interfaces that brought account and order information together. The useful question was whether that information helped someone make a decision, rather than merely filling a table. The order and assignment examples below use invented records and labels.
+In June 2024, I worked on operational interfaces that brought account and order information together. The useful question was whether that information helped someone make a decision, rather than merely filling a table.
 
 ## A status needs an identifiable dependency
 

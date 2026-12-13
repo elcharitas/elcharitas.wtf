@@ -418,19 +418,18 @@ main:focus { outline: none; }
 	line-height: 1.7;
 }
 
-.essay-body pre .keyword,
-.essay-body pre .entity.name.tag,
-.essay-body pre .storage { color: var(--code-keyword); }
-.essay-body pre .constant { color: var(--code-number); }
-.essay-body pre .entity.name.function,
-.essay-body pre .entity.other.attribute-name,
-.essay-body pre .support.function { color: var(--code-function); }
-.essay-body pre .entity.name.type,
-.essay-body pre .entity.name.class,
-.essay-body pre .support.type,
-.essay-body pre .support.class { color: var(--code-type); }
-.essay-body pre .string { color: var(--code-string); }
-.essay-body pre .comment { color: var(--code-comment); font-style: italic; }
+.essay-body pre .token.keyword,
+.essay-body pre .token.tag { color: var(--code-keyword); }
+.essay-body pre .token.number,
+.essay-body pre .token.boolean,
+.essay-body pre .token.constant { color: var(--code-number); }
+.essay-body pre .token.function,
+.essay-body pre .token.attr-name { color: var(--code-function); }
+.essay-body pre .token.class-name,
+.essay-body pre .token.builtin { color: var(--code-type); }
+.essay-body pre .token.string,
+.essay-body pre .token.attr-value { color: var(--code-string); }
+.essay-body pre .token.comment { color: var(--code-comment); font-style: italic; }
 
 .essay-body hr {
 	border: 0;

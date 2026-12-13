@@ -27,6 +27,13 @@ pub async fn styles_handler() -> impl IntoResponse {
     )
 }
 
+pub async fn syntax_handler() -> impl IntoResponse {
+    (
+        [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+        include_str!("../../public/syntax.js"),
+    )
+}
+
 pub async fn favicon_handler() -> impl IntoResponse {
     (
         [(header::CONTENT_TYPE, "image/png")],

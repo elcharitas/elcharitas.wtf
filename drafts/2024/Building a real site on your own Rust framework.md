@@ -9,9 +9,11 @@ read_time_in_minutes: 4
 
 # Building a real site on your own Rust framework
 
+A missing page can look right and still tell a crawler that the request succeeded. Rendering the explanation and returning the correct HTTP status are separate responsibilities.
+
 In September 2024, I began rebuilding [my personal website in Rust](https://github.com/elcharitas/elcharitas.wtf) using [Ngyn](https://github.com/ngyn-rs/ngyn), the framework I was developing. The first version combined Ngyn’s Shuttle integration with Hypertext for rendering.
 
-A framework example and a real website place different demands on an API. An example can select the route that best demonstrates a feature. A website needs navigation, missing-page behaviour, shared layouts, static assets, and content that changes. Those requirements are modest, but they arrive together. That combination makes a personal site a useful test application for a framework author.
+Navigation, missing-page behaviour, shared layouts, static assets, and changing content arrived together. Their interactions gave the framework a test that an isolated route could not provide.
 
 ## An application connects the isolated features
 

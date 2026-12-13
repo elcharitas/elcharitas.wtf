@@ -9,7 +9,9 @@ read_time_in_minutes: 4
 
 # Money must survive the trip through your API
 
-In November 2025, I worked on how numeric values travelled through payment-related interfaces. A database value can remain correct while serialization, client parsing, or formatting changes its meaning.
+The amount in your database can be correct while the number on the confirmation screen is wrong. Precision can disappear during serialization, client parsing, or formatting.
+
+In November 2025, I worked on how numeric values travelled through payment-related interfaces. Preserving the stored value meant examining those conversions together.
 
 The examples use invented values and a simplified contract, rather than a private product’s schema.
 

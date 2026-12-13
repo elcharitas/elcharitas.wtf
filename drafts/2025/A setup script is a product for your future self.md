@@ -9,9 +9,11 @@ read_time_in_minutes: 4
 
 # A setup script is a product for your future self
 
+A setup script can reach its final line while its user still cannot start work. An earlier installation may have failed, a login may be incomplete, or the new shell may not find the installed runtime.
+
 I started [Forger](https://github.com/elcharitas/forger) in January 2025 to make development setup consistent across my devices. The scripts installed tools, configured the shell and desktop, connected accounts, and prepared a container environment.
 
-The question is what completion means. Executing every command does not establish that the machine is ready for development, particularly after an interrupted run.
+The next run starts from whatever the first attempt left behind. Recovery therefore belongs in the setup design from the beginning.
 
 ## Define the supported machine first
 

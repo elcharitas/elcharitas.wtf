@@ -9,6 +9,8 @@ read_time_in_minutes: 5
 
 # Watching a balance is not recording a payment
 
+An account balance can rise by three without any single payment of three having arrived. A script that watches the difference between balances cannot tell those histories apart.
+
 In March 2024, I wrote a [Solana account watcher](https://github.com/elcharitas/solana-account-watch) that checked an account every half-second. When its balance increased, the script treated the difference as a deposit and attempted to transfer that amount elsewhere. The polling code was small:
 
 ```typescript

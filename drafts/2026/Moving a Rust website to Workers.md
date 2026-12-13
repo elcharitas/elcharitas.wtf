@@ -9,6 +9,8 @@ read_time_in_minutes: 4
 
 # Moving a Rust website to Workers
 
+The Rust build can pass while the platform still runs an older WebAssembly bundle. Source correctness and the artifact that serves a request need their own checks.
+
 In June 2026, I added Cloudflare Workers support to [my Rust website](https://github.com/elcharitas/elcharitas.wtf) and moved essays toward repository-managed Markdown. The migration changed execution, outbound HTTP, build artifacts, and the content lifecycle.
 
 ## The entry point exposes the first assumption

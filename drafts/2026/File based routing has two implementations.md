@@ -9,6 +9,8 @@ read_time_in_minutes: 4
 
 # File based routing has two implementations
 
+Your API client can compile against a route the server never mounted. That happens when the runtime router and the generated types interpret the same file differently.
+
 I started [Elysia Atlas](https://github.com/elcharitas/elysia-atlas) in January 2026 and [Elysia Treaty Docs](https://github.com/elcharitas/elysia-treaty-docs) the following month. Atlas loads route files and generates declarations; Treaty Docs produces documentation from exported application types. Both must agree with the API that actually runs.
 
 ## Several layers interpret the same path

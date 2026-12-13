@@ -9,13 +9,13 @@ read_time_in_minutes: 4
 
 # An order status needs a next action
 
-In June 2024, I worked on operational interfaces that brought account and order information together. That work raises a product question: when someone opens an order, can they tell what needs to happen next?
+“Pending” tells an operator that an order is waiting. It does not tell them who can move it forward. That distinction matters in the operational interfaces I worked on in June 2024, where account and order information had to support a decision.
 
 The examples below use invented records and labels to explain the design without disclosing a private product.
 
 ## A label needs an owner
 
-An order marked “pending” does not identify its dependency. The product might be waiting for payment, stock, customer confirmation, or an operator. Each condition needs a different person or system to act.
+Payment, stock allocation, customer confirmation, and operator approval are different dependencies. Each requires a different person or system to act, even when the interface gives them the same badge.
 
 “Awaiting payment” identifies the dependency, but the detail view must explain whether the customer can retry or a provider response remains outstanding. A short label can lead to a precise explanation.
 

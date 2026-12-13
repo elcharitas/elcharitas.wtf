@@ -6,20 +6,9 @@ use axum::{
     http::{HeaderMap, StatusCode},
     response::{Html, IntoResponse},
 };
-use comrak::{
-    ExtensionOptions, Options, Plugins, RenderOptions, markdown_to_html_with_plugins,
-    plugins::syntect::SyntectAdapterBuilder,
-};
-use lazy_static::lazy_static;
+use comrak::{ExtensionOptions, Options, RenderOptions, markdown_to_html};
 use momenta::prelude::*;
 use serde::{Deserialize, Serialize};
-
-lazy_static! {
-    static ref HIGHLIGHTER: comrak::plugins::syntect::SyntectAdapter = SyntectAdapterBuilder::new()
-        .syntax_set(two_face::syntax::extra_newlines())
-        .css()
-        .build();
-}
 
 #[derive(Default, Serialize, Deserialize)]
 pub struct BlogDetailProps {
@@ -83,9 +72,7 @@ pub fn BlogDetailPage(props: &BlogDetailProps) -> Node {
                         }
                         out
                     }).unwrap_or_default();
-                    let mut plugins = Plugins::default();
-                    plugins.render.codefence_syntax_highlighter = Some(&*HIGHLIGHTER);
-                    let html_content = markdown_to_html_with_plugins(&cleaned_markdown, &md_opts, &plugins);
+                    let html_content = markdown_to_html(&cleaned_markdown, &md_opts);
                     rsx! {
                         <article class="max-w-3xl mx-auto py-10 md:py-14">
                             <header class="mb-10 pb-8 border-b border-zinc-900/15">
@@ -108,6 +95,7 @@ pub fn BlogDetailPage(props: &BlogDetailProps) -> Node {
                             <div class="essay-body">
                                 <div _dangerously_set_inner_html={html_content} />
                             </div>
+                            <script defer src="/syntax.js" />
 
                             <footer class="mt-12 pt-8 border-t border-zinc-900/15 space-y-8">
                                 <div id="comments-section">
@@ -173,7 +161,7 @@ mod tests {
     use crate::requests::parse_post_from_markdown;
 
     #[test]
-    fn highlights_fenced_code_and_preserves_plain_text() {
+    fn preserves_code_languages_and_escapes_code_for_highlighting() {
         for (language, source) in [
             ("rust", "let value = \"<example>\";"),
             ("javascript", "const value = \"<example>\";"),
@@ -204,7 +192,10 @@ mod tests {
                 .split("</pre>")
                 .next()
                 .unwrap();
-            assert!(code.contains("class=\"string"), "{language}: {code}");
+            assert!(
+                code.contains(&format!("class=\"language-{language}\"")),
+                "{language}: {code}"
+            );
             let text: String = code
                 .split('<')
                 .filter_map(|part| part.split_once('>').map(|(_, text)| text))

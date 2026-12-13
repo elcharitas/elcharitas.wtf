@@ -184,7 +184,6 @@ pub fn Navigation() -> Node {
             </nav>
             <div class="header-actions">
                 <button type="button" class="theme-toggle" data_theme_toggle aria_label="Switch to dark theme"><span aria_hidden={true} data_theme_icon>"◐"</span><span data_theme_label>"Dark"</span></button>
-                <button type="button" class="motion-toggle" data_motion_toggle aria_label="Pause animations"><span aria_hidden={true}>"Ⅱ"</span></button>
                 <a href="https://github.com/elcharitas" class="header-github" target="_blank" rel="noopener noreferrer">"GitHub ↗"</a>
                 <div class="mobile-menu">
                     <button type="button" aria_label="Open navigation" aria_expanded={false} data_menu_toggle>"Menu +"</button>

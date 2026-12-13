@@ -1,5 +1,4 @@
 (function () {
-    const body = document.body;
     const root = document.documentElement;
     const themeButton = document.querySelector('[data-theme-toggle]');
 
@@ -22,28 +21,6 @@
             localStorage.setItem('portfolio-theme', root.dataset.theme);
         } catch {}
     });
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const motionButton = document.querySelector('[data-motion-toggle]');
-    let paused = preference.matches;
-
-    function setMotion() {
-        body.classList.toggle('motion-paused', paused);
-        if (motionButton) {
-            motionButton.setAttribute('aria-pressed', String(paused));
-            motionButton.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
-            motionButton.firstElementChild.textContent = paused ? '▷' : 'Ⅱ';
-        }
-    }
-    setMotion();
-    if (motionButton) motionButton.addEventListener('click', function () {
-        paused = !paused;
-        setMotion();
-    });
-    preference.addEventListener('change', function (event) {
-        paused = event.matches;
-        setMotion();
-    });
-
     document.querySelectorAll('[data-nav-href]').forEach(function (link) {
         const href = link.getAttribute('data-nav-href');
         if (location.pathname === href || (href !== '/' && location.pathname.startsWith(href + '/'))) {

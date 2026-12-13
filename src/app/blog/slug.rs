@@ -6,9 +6,20 @@ use axum::{
     http::{HeaderMap, StatusCode},
     response::{Html, IntoResponse},
 };
-use comrak::{ExtensionOptions, Options, RenderOptions, markdown_to_html};
+use comrak::{
+    ExtensionOptions, Options, Plugins, RenderOptions, markdown_to_html_with_plugins,
+    plugins::syntect::SyntectAdapterBuilder,
+};
+use lazy_static::lazy_static;
 use momenta::prelude::*;
 use serde::{Deserialize, Serialize};
+
+lazy_static! {
+    static ref HIGHLIGHTER: comrak::plugins::syntect::SyntectAdapter = SyntectAdapterBuilder::new()
+        .syntax_set(two_face::syntax::extra_newlines())
+        .css()
+        .build();
+}
 
 #[derive(Default, Serialize, Deserialize)]
 pub struct BlogDetailProps {
@@ -72,7 +83,9 @@ pub fn BlogDetailPage(props: &BlogDetailProps) -> Node {
                         }
                         out
                     }).unwrap_or_default();
-                    let html_content = markdown_to_html(&cleaned_markdown, &md_opts);
+                    let mut plugins = Plugins::default();
+                    plugins.render.codefence_syntax_highlighter = Some(&*HIGHLIGHTER);
+                    let html_content = markdown_to_html_with_plugins(&cleaned_markdown, &md_opts, &plugins);
                     rsx! {
                         <article class="max-w-3xl mx-auto py-10 md:py-14">
                             <header class="mb-10 pb-8 border-b border-zinc-900/15">
@@ -158,6 +171,59 @@ mod tests {
     use crate::app::rss::{RSSPage, RSSProps};
     use crate::components::article::{Article, ArticleProps};
     use crate::requests::parse_post_from_markdown;
+
+    #[test]
+    fn highlights_fenced_code_and_preserves_plain_text() {
+        for (language, source) in [
+            ("rust", "let value = \"<example>\";"),
+            ("javascript", "const value = \"<example>\";"),
+            ("js", "const value = \"<example>\";"),
+            ("typescript", "const value: string = \"<example>\";"),
+            ("python", "value = \"<example>\""),
+            ("bash", "value=\"<example>\""),
+            ("sh", "value=\"<example>\""),
+            ("json", "{\"value\": \"<example>\"}"),
+            ("yaml", "value: \"<example>\""),
+            ("html", "<div title=\"<example>\">Example</div>"),
+            (
+                "sol",
+                "contract Example {\nstring value = \"<example>\";\n}",
+            ),
+        ] {
+            let markdown = format!("```{language}\n{source}\n```\n");
+            let post = parse_post_from_markdown("code", &markdown);
+            let page = BlogDetailPage::render(&BlogDetailProps {
+                post: Some(post),
+                slug: "code".to_string(),
+            })
+            .to_string();
+            let code = page
+                .split("<pre")
+                .nth(1)
+                .unwrap()
+                .split("</pre>")
+                .next()
+                .unwrap();
+            assert!(code.contains("class=\"string"), "{language}: {code}");
+            let text: String = code
+                .split('<')
+                .filter_map(|part| part.split_once('>').map(|(_, text)| text))
+                .collect();
+            assert!(text.contains("&lt;example&gt;"), "{language}: {code}");
+        }
+
+        for language in ["", "text", "unknown-language"] {
+            let markdown = format!("`inline`\n\n```{language}\n<script> & plain text\n```\n");
+            let post = parse_post_from_markdown("plain", &markdown);
+            let page = BlogDetailPage::render(&BlogDetailProps {
+                post: Some(post),
+                slug: "plain".to_string(),
+            })
+            .to_string();
+            assert!(page.contains("<code>inline</code>"));
+            assert!(page.contains("&lt;script&gt; &amp; plain text"));
+        }
+    }
 
     #[test]
     fn preserves_publication_dates_across_essay_views_and_feed() {

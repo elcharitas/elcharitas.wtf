@@ -7,8 +7,6 @@ category: engineering
 read_time_in_minutes: 4
 ---
 
-# Running a local model means managing a process
-
 A model can finish downloading and still be unable to serve its first request. It needs a running process, enough memory, and evidence that startup completed.
 
 I started [KiraLM](https://github.com/elcharitas/kiralm) in August 2026 as a local inference gateway. Its Rust CLI and daemon download GGUF models, manage `llama-server` processes, and expose API surfaces for existing clients.

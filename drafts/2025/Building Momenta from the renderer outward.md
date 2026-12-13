@@ -7,8 +7,6 @@ category: engineering
 read_time_in_minutes: 5
 ---
 
-# Building Momenta from the renderer outward
-
 [Momenta](https://github.com/elcharitas/momenta) grew out of my move from Next.js to Rust for my portfolio. I wanted HTML-like templates while retaining Rust’s type system. The May and June 2025 implementation shows how the node model shaped the API above it.
 
 ## Start with the value a template produces

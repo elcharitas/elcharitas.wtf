@@ -7,8 +7,6 @@ category: engineering
 read_time_in_minutes: 4
 ---
 
-# Building a real site on your own Rust framework
-
 A missing page can look right and still tell a crawler that the request succeeded. Rendering the explanation and returning the correct HTTP status are separate responsibilities.
 
 In September 2024, I began rebuilding [my personal website in Rust](https://github.com/elcharitas/elcharitas.wtf) using [Ngyn](https://github.com/ngyn-rs/ngyn), the framework I was developing. The first version combined Ngyn’s Shuttle integration with Hypertext for rendering.

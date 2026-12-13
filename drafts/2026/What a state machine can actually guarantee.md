@@ -7,8 +7,6 @@ category: engineering
 read_time_in_minutes: 5
 ---
 
-# What a state machine can actually guarantee
-
 Two requests can both pass a state check and still compete to approve the same record. The graph describes a valid transition; storage decides which write takes effect.
 
 I started [Continuant](https://github.com/elcharitas/continuant) in late November 2026 to declare business lifecycles and their requirements in code. The design needs a precise boundary between what the engine enforces and what the application supplies.

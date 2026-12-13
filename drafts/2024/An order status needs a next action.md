@@ -7,8 +7,6 @@ category: product
 read_time_in_minutes: 4
 ---
 
-# An order status needs a next action
-
 “Pending” tells an operator that an order is waiting. It does not tell them who can move it forward. That distinction matters in the operational interfaces I worked on in June 2024, where account and order information had to support a decision.
 
 The examples below use invented records and labels to explain the design without disclosing a private product.

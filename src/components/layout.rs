@@ -178,6 +178,7 @@ pub fn Navigation() -> Node {
             <a href="/" class="site-brand" aria_label="Elcharitas, home"><span class="brand-symbol" aria_hidden={true}>"✳"</span>"elcharitas"<span class="brand-period">"."</span></a>
             <nav class="desktop-nav" aria_label="Primary navigation">
                 <a href="/projects" data_nav_href="/projects">"Work"</a>
+                <a href="/graveyard" data_nav_href="/graveyard">"Graveyard"</a>
                 <a href="/publications" data_nav_href="/publications">"Research"</a>
                 <a href="/essays" data_nav_href="/essays">"Writing"</a>
                 <a href="/resume" data_nav_href="/resume">"About"</a>

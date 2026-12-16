@@ -1,0 +1,639 @@
+{
+  "verified_on": "2026-12-13",
+  "entries": [
+    {
+      "name": "JuicyPay",
+      "url": null,
+      "description": "JuicyPay was a mobile payments and cryptocurrency wallet product. I worked on the Expo application and backend, including onboarding, wallets, orders, merchant tools, and passkey authentication.",
+      "fork": false,
+      "first_commit": "2025-07-14",
+      "last_commit": "2025-11-05",
+      "last_updated": "2025-11-11",
+      "image": {
+        "src": "/graveyard/images/juicypay.svg",
+        "alt": "JuicyPay logo"
+      }
+    },
+    {
+      "name": "Eagle Eye",
+      "url": null,
+      "description": "Eagle Eye was a monitoring API for Docker containers. I worked on real-time metrics, logs, terminal access, and Prometheus queries using Bun and TypeScript.",
+      "fork": false,
+      "first_commit": "2025-08-10",
+      "last_commit": "2025-10-03",
+      "last_updated": "2025-10-03"
+    },
+    {
+      "name": "Forge Scripts",
+      "url": null,
+      "description": "Forge Scripts collected small tools for my development workflow. I worked on shell helpers for Docker, Git, files, and opening a shell inside containers.",
+      "fork": false,
+      "first_commit": "2025-01-03",
+      "last_commit": "2025-08-05",
+      "last_updated": "2025-08-05"
+    },
+    {
+      "name": "Consuma",
+      "url": null,
+      "description": "Consuma was a food delivery product focused on Ibadan. I worked on customer, vendor, and rider interfaces, including order management, delivery tracking, and maps.",
+      "fork": false,
+      "first_commit": "2024-03-16",
+      "last_commit": "2025-08-05",
+      "last_updated": "2025-08-05",
+      "image": {
+        "src": "/graveyard/images/consuma.svg",
+        "alt": "Consuma logo"
+      }
+    },
+    {
+      "name": "Formless Shinobi",
+      "url": null,
+      "description": "Formless Shinobi was a game prototype built with Godot. I explored player and enemy behavior, scene objects, and a grass rendering plugin.",
+      "fork": false,
+      "first_commit": "2025-05-08",
+      "last_commit": "2025-06-25",
+      "last_updated": "2025-06-25"
+    },
+    {
+      "name": "Cogniverse",
+      "url": null,
+      "description": "Cogniverse was a collection of browser games exploring verifiable play and blockchain integration. I worked on games such as battleship and blackjack, shared game state, animations, and AI integrations.",
+      "fork": false,
+      "first_commit": "2025-04-15",
+      "last_commit": "2025-06-03",
+      "last_updated": "2025-06-03",
+      "image": {
+        "src": "/graveyard/images/cogniverse.svg",
+        "alt": "Cogniverse logo"
+      }
+    },
+    {
+      "name": "CueVinci",
+      "url": null,
+      "description": "CueVinci was a personal development tracking product. I worked on its interface, dashboards, events, and writing pages to help people follow their progress.",
+      "fork": false,
+      "first_commit": "2025-01-02",
+      "last_commit": "2025-05-22",
+      "last_updated": "2025-05-22",
+      "image": {
+        "src": "/graveyard/images/cuevinci.jpg",
+        "alt": "CueVinci logo"
+      }
+    },
+    {
+      "name": "Mjolnir",
+      "url": "https://github.com/elcharitas/mjolnir",
+      "description": "Mjolnir was a browser-based IDE experiment for Polkadot smart contracts. I worked on an editor and Rust analysis tools for examining contract security, performance, and gas usage.",
+      "fork": false,
+      "first_commit": "2025-04-21",
+      "last_commit": "2025-05-08",
+      "last_updated": "2025-05-08",
+      "image": {
+        "src": "/graveyard/images/mjolnir.svg",
+        "alt": "Mjolnir logo"
+      }
+    },
+    {
+      "name": "Gaia",
+      "url": "https://github.com/elcharitas/gaia",
+      "description": "Gaia was a Rust experiment for defining, running, and monitoring task pipelines. I explored task dependencies, execution state, timeouts, and macros for describing workflows.",
+      "fork": false,
+      "first_commit": "2025-04-20",
+      "last_commit": "2025-04-29",
+      "last_updated": "2025-04-29",
+      "image": {
+        "src": "/graveyard/images/gaia.png",
+        "alt": "Gaia screenshot"
+      }
+    },
+    {
+      "name": "Eldoradi",
+      "url": null,
+      "description": "Eldoradi was a multiplayer island adventure prototype built with Rust and Bevy. I explored player behavior, environment setup, networking, and asset loading.",
+      "fork": false,
+      "first_commit": "2025-02-09",
+      "last_commit": "2025-03-01",
+      "last_updated": "2025-03-01"
+    },
+    {
+      "name": "Solidity Lottery",
+      "url": null,
+      "description": "I experimented with a lottery contract using Solidity and Foundry. The prototype explored paid registration, selecting a winner, and distributing a contract balance.",
+      "fork": false,
+      "first_commit": "2024-06-17",
+      "last_commit": "2025-01-03",
+      "last_updated": "2025-01-03"
+    },
+    {
+      "name": "OAK Africa",
+      "url": null,
+      "description": "OAK Africa was a web application prototype built with Remix. I explored its application structure, specifications, and database-backed setup.",
+      "fork": false,
+      "first_commit": "2023-12-05",
+      "last_commit": "2025-01-03",
+      "last_updated": "2025-01-03"
+    },
+    {
+      "name": "Lean",
+      "url": null,
+      "description": "Lean was a Rust language and parser experiment. I worked on grammars and parsing in a workspace organized into crates and examples.",
+      "fork": false,
+      "first_commit": "2024-10-09",
+      "last_commit": "2025-01-03",
+      "last_updated": "2025-01-03"
+    },
+    {
+      "name": "Order Executor",
+      "url": null,
+      "description": "Order Executor was a Rust workspace experiment for handling orders. I worked on its crate structure, routes, shared application state, and client access.",
+      "fork": false,
+      "first_commit": "2024-08-18",
+      "last_commit": "2024-12-19",
+      "last_updated": "2024-12-19"
+    },
+    {
+      "name": "Hedera Telegram Bot",
+      "url": null,
+      "description": "I worked on a Telegram bot that connected to Hedera contracts. The experiment explored buying flows, token deployment, transaction handling, and bot interactions.",
+      "fork": false,
+      "first_commit": "2024-01-05",
+      "last_commit": "2024-12-12",
+      "last_updated": "2024-12-12"
+    },
+    {
+      "name": "MicroCoin",
+      "url": null,
+      "description": "I worked on a fork of a Telegram-style tapping and rewards application branded MicroCoin. The experiment included points, daily spins, tasks, referrals, and a leaderboard.",
+      "fork": true,
+      "first_commit": "2024-10-03",
+      "last_commit": "2024-10-23",
+      "last_updated": "2024-10-23",
+      "image": {
+        "src": "/graveyard/images/microcoin.png",
+        "alt": "MicroCoin logo"
+      }
+    },
+    {
+      "name": "Telegram Sigma",
+      "url": null,
+      "description": "I worked on a Telegram bot experiment for blockchain trading workflows. The project explored token and contract interactions across networks, transaction handling, and provider integration.",
+      "fork": false,
+      "first_commit": "2024-05-04",
+      "last_commit": "2024-10-22",
+      "last_updated": "2024-10-22"
+    },
+    {
+      "name": "MFer",
+      "url": "https://github.com/elcharitas/mfer",
+      "description": "MFer was an experiment in detecting and classifying brain tumors from MRI images. It paired a machine learning model with a Flask web interface for trying the model.",
+      "fork": false,
+      "first_commit": "2024-09-29",
+      "last_commit": "2024-10-10",
+      "last_updated": "2024-10-10"
+    },
+    {
+      "name": "My Juniper fork",
+      "url": "https://github.com/elcharitas/juniper",
+      "description": "I worked on a fork of Juniper, the GraphQL server library for Rust. My changes explored support for different Hyper request types and removing unsafe code; this entry concerns my fork.",
+      "fork": true,
+      "first_commit": "2024-06-15",
+      "last_commit": "2024-09-18",
+      "last_updated": "2024-09-26",
+      "image": {
+        "src": "/graveyard/images/juniper.png",
+        "alt": "My Juniper fork logo"
+      }
+    },
+    {
+      "name": "Shell Setup",
+      "url": null,
+      "description": "I built scripts for setting up and configuring my shell environment. The experiment grew to include Oh My Zsh installation, cleanup helpers, profiles, and support for multiple GitHub accounts.",
+      "fork": false,
+      "first_commit": "2023-01-26",
+      "last_commit": "2024-02-07",
+      "last_updated": "2024-02-07"
+    },
+    {
+      "name": "PulseNet",
+      "url": null,
+      "description": "PulseNet was a decentralized finance news application prototype. I worked on its reading interface, layout, themes, and Algorand wallet setup.",
+      "fork": false,
+      "first_commit": "2023-10-24",
+      "last_commit": "2023-11-11",
+      "last_updated": "2023-11-11"
+    },
+    {
+      "name": "MyMacBB",
+      "url": "https://github.com/elcharitas/MyMacBB",
+      "description": "MyMacBB was an early Laravel-based web platform experiment. I worked on templating, component compilation, exception handling, and the supporting application structure.",
+      "fork": false,
+      "first_commit": "2020-05-30",
+      "last_commit": "2023-10-01",
+      "last_updated": "2023-10-07"
+    },
+    {
+      "name": "MuxiFi",
+      "url": "https://github.com/elcharitas/muxifi",
+      "description": "MuxiFi was an experiment in connecting music and decentralized finance. I worked on a music NFT marketplace built around BNB Chain and IPFS, with albums, podcasts, playlists, and creator uploads.",
+      "fork": false,
+      "first_commit": "2022-10-07",
+      "last_commit": "2023-01-10",
+      "last_updated": "2023-10-07",
+      "image": {
+        "src": "/graveyard/images/muxifi.svg",
+        "alt": "MuxiFi logo"
+      }
+    },
+    {
+      "name": "Chakra UI Svelte",
+      "url": "https://github.com/elcharitas/chakra-ui-svelte",
+      "description": "I worked on a Svelte component library inspired by Chakra UI. It brought composable layouts, accessible controls, styling helpers, and dark mode support to Svelte applications.",
+      "fork": false,
+      "first_commit": "2022-04-11",
+      "last_commit": "2023-04-08",
+      "last_updated": "2023-06-26",
+      "image": {
+        "src": "/graveyard/images/chakra-ui-svelte.svg",
+        "alt": "Chakra UI Svelte logo"
+      }
+    },
+    {
+      "name": "Harbor Finance",
+      "url": "https://github.com/elcharitas/harbor-finance",
+      "description": "Harbor Finance was a decentralized savings experiment on Polygon. I explored recurring savings, savings goals, wallet interactions, and social features using Chainlink and Lens.",
+      "fork": false,
+      "first_commit": "2023-05-01",
+      "last_commit": "2023-06-10",
+      "last_updated": "2023-06-10",
+      "image": {
+        "src": "/graveyard/images/harbor.png",
+        "alt": "Harbor Finance logo",
+        "dark_background": true
+      }
+    },
+    {
+      "name": "Pandemic Boid Simulation",
+      "url": null,
+      "description": "I built an agent-based simulation of how infection, recovery, reinfection, and vaccination interact in a population. The Python and Mesa experiment used a grid environment and collected data to visualize changes over time.",
+      "fork": false,
+      "first_commit": "2023-04-24",
+      "last_commit": "2023-06-08",
+      "last_updated": "2023-06-08",
+      "image": {
+        "src": "/graveyard/images/pandemic-boidsim.png",
+        "alt": "Pandemic Boid Simulation screenshot"
+      }
+    },
+    {
+      "name": "My links.dev fork",
+      "url": "https://github.com/elcharitas/my-links",
+      "description": "I customized a links.dev fork as a personal link-in-bio page. The experiment used a JSON profile and custom styling to collect my contact links in one place.",
+      "fork": true,
+      "first_commit": "2022-12-26",
+      "last_commit": "2023-04-18",
+      "last_updated": "2023-04-18"
+    },
+    {
+      "name": "Omnistream",
+      "url": "https://github.com/elcharitas/omnistream",
+      "description": "Omnistream was a search engine experiment written in Rust. I worked on extracting result snippets, handling searches, and paginating results without keeping a stored results index.",
+      "fork": false,
+      "first_commit": "2023-03-25",
+      "last_commit": "2023-04-02",
+      "last_updated": "2023-04-02"
+    },
+    {
+      "name": "Tete",
+      "url": "https://github.com/elcharitas/tete-chain",
+      "description": "I worked on Tete, a decentralized betting application, with the BUCHAIN team. My fork included work on wallet integration, pools, shared application state, and a Redis listener.",
+      "fork": true,
+      "first_commit": "2022-04-15",
+      "last_commit": "2022-12-07",
+      "last_updated": "2022-12-18",
+      "image": {
+        "src": "/graveyard/images/tete.png",
+        "alt": "Tete logo",
+        "dark_background": true
+      }
+    },
+    {
+      "name": "Udagram microservices",
+      "url": "https://github.com/elcharitas/cd0354-monolith-to-microservices-project",
+      "description": "I worked on a fork of Udagram while studying the move from a monolith to microservices. The application combined a photo feed and image filtering, with work on service configuration and Kubernetes deployment.",
+      "fork": true,
+      "first_commit": "2022-09-30",
+      "last_commit": "2022-11-26",
+      "last_updated": "2022-11-26"
+    },
+    {
+      "name": "Serverless Todo",
+      "url": "https://github.com/elcharitas/udacity-todo",
+      "description": "I built a todo application as part of my cloud development coursework. It explored authenticated CRUD operations, image attachments, and request validation in a serverless backend.",
+      "fork": false,
+      "first_commit": "2022-10-09",
+      "last_commit": "2022-11-21",
+      "last_updated": "2022-11-21"
+    },
+    {
+      "name": "Ace Referral",
+      "url": null,
+      "description": "Ace Referral was a dashboard experiment for referral-based accounts. I worked on sign-in, balances, plans, rankings, and feedback for failed or incomplete actions.",
+      "fork": false,
+      "first_commit": "2022-09-28",
+      "last_commit": "2022-10-22",
+      "last_updated": "2022-10-25",
+      "image": {
+        "src": "/graveyard/images/ace-referral.svg",
+        "alt": "Ace Referral logo"
+      }
+    },
+    {
+      "name": "Krypto Koffee",
+      "url": "https://github.com/elcharitas/krypto-koffee",
+      "description": "Krypto Koffee was a cryptocurrency tipping experiment inspired by Buy Me a Coffee. I worked on an application for supporting creators through wallet-based payments.",
+      "fork": false,
+      "first_commit": "2022-09-04",
+      "last_commit": "2022-09-16",
+      "last_updated": "2022-09-16",
+      "image": {
+        "src": "/graveyard/images/krypto-koffee.svg",
+        "alt": "Krypto Koffee logo",
+        "dark_background": true
+      }
+    },
+    {
+      "name": "GenerousLi",
+      "url": null,
+      "description": "GenerousLi was a fundraising and donations platform experiment. I worked across its frontend and backend, including campaigns, donation flows, invoices, and both fiat and cryptocurrency payments.",
+      "fork": false,
+      "first_commit": "2021-12-31",
+      "last_commit": "2022-09-10",
+      "last_updated": "2022-09-10",
+      "image": {
+        "src": "/graveyard/images/generousli.png",
+        "alt": "GenerousLi logo"
+      }
+    },
+    {
+      "name": "Token Manager",
+      "url": "https://github.com/elcharitas/token-manager-dashboard",
+      "description": "I built a dashboard for everyday ERC-20 token operations. It let users transfer tokens and approve another wallet or contract to spend tokens on their behalf.",
+      "fork": false,
+      "first_commit": "2022-07-24",
+      "last_commit": "2022-08-28",
+      "last_updated": "2022-08-28",
+      "image": {
+        "src": "/graveyard/images/token-manager.png",
+        "alt": "Token Manager logo"
+      }
+    },
+    {
+      "name": "Nuron marketplace",
+      "url": null,
+      "description": "I worked on an NFT marketplace interface built from a Next.js application. The experiment covered collections, item pages, profiles, creation flows, and marketplace browsing.",
+      "fork": false,
+      "first_commit": "2022-07-30",
+      "last_commit": "2022-08-26",
+      "last_updated": "2022-08-26",
+      "image": {
+        "src": "/graveyard/images/nuron.png",
+        "alt": "Nuron marketplace logo"
+      }
+    },
+    {
+      "name": "TradeSpace",
+      "url": null,
+      "description": "TradeSpace was a native iOS trading application prototype written in Swift. I worked on sign-in, verification, wallet screens, reusable views, and the beginnings of API and WebSocket integration.",
+      "fork": false,
+      "first_commit": "2022-05-21",
+      "last_commit": "2022-08-03",
+      "last_updated": "2022-08-03",
+      "image": {
+        "src": "/graveyard/images/tradespace.png",
+        "alt": "TradeSpace logo",
+        "dark_background": true
+      }
+    },
+    {
+      "name": "Onto3",
+      "url": null,
+      "description": "I worked on an Onto3 backend fork and a mobile-facing web interface. The experiment connected wallets, user profiles, media uploads, NFT minting, and community features.",
+      "fork": true,
+      "first_commit": "2022-06-12",
+      "last_commit": "2022-07-19",
+      "last_updated": "2022-07-19"
+    },
+    {
+      "name": "AVA Area",
+      "url": null,
+      "description": "I worked on a token presale interface and dashboard for AVA Area. The work included wallet interactions, contract allowances, ownership transfer, and presale controls.",
+      "fork": false,
+      "first_commit": "2022-05-06",
+      "last_commit": "2022-07-15",
+      "last_updated": "2022-07-15",
+      "image": {
+        "src": "/graveyard/images/ava-area.jpeg",
+        "alt": "AVA Area logo"
+      }
+    },
+    {
+      "name": "My Preact blogfolio",
+      "url": "https://github.com/elcharitas/elcharitas-preact",
+      "description": "This was an earlier version of my blog and portfolio, built with Preact. It explored combining writing and project pages in a small client-rendered site.",
+      "fork": false,
+      "first_commit": "2022-03-19",
+      "last_commit": "2022-06-11",
+      "last_updated": "2022-06-11",
+      "image": {
+        "src": "/graveyard/images/preact-blog.png",
+        "alt": "My Preact blogfolio logo"
+      }
+    },
+    {
+      "name": "BNBit",
+      "url": null,
+      "description": "BNBit was a decentralized finance experiment around BNB and BUSD. I worked on its interface and farming flows, including liquidity, staking, withdrawals, and contract integration.",
+      "fork": false,
+      "first_commit": "2022-03-21",
+      "last_commit": "2022-06-06",
+      "last_updated": "2022-06-06",
+      "image": {
+        "src": "/graveyard/images/bnbit.png",
+        "alt": "BNBit logo"
+      }
+    },
+    {
+      "name": "BuffDoge marketplace",
+      "url": null,
+      "description": "I worked on React and Next.js versions of a BuffDoge NFT marketplace. The experiment covered creating items, browsing collections, category filters, and wallet and contract integration.",
+      "fork": false,
+      "first_commit": "2022-03-16",
+      "last_commit": "2022-05-22",
+      "last_updated": "2022-05-22",
+      "image": {
+        "src": "/graveyard/images/buffdoge.png",
+        "alt": "BuffDoge marketplace logo"
+      }
+    },
+    {
+      "name": "Happy People NFT",
+      "url": null,
+      "description": "I worked on an NFT application recorded in the repository as Buhari NFT. The experiment included minting, listings, wallet connections, pixel-based artwork, and a staking contract.",
+      "fork": false,
+      "first_commit": "2021-12-30",
+      "last_commit": "2022-05-13",
+      "last_updated": "2022-05-13"
+    },
+    {
+      "name": "Storm UI",
+      "url": "https://github.com/elcharitas/storm_ui",
+      "description": "Storm UI was a Flutter UI package experiment. I explored organizing reusable interface components for building Flutter applications.",
+      "fork": false,
+      "first_commit": "2022-02-05",
+      "last_commit": "2022-02-23",
+      "last_updated": "2022-05-05",
+      "image": {
+        "src": "/graveyard/images/storm-ui.png",
+        "alt": "Storm UI logo",
+        "dark_background": true
+      }
+    },
+    {
+      "name": "Smart Audit",
+      "url": null,
+      "description": "Smart Audit was a website experiment for presenting smart-contract audit work. I worked on its public pages, audit information, and navigation.",
+      "fork": false,
+      "first_commit": "2022-04-18",
+      "last_commit": "2022-04-29",
+      "last_updated": "2022-04-29"
+    },
+    {
+      "name": "ReplicaJS",
+      "url": null,
+      "description": "ReplicaJS was an experiment in a relational map and store built on key-value data. I started a TypeScript implementation with models and connectors before setting the project aside.",
+      "fork": false,
+      "first_commit": "2022-04-08",
+      "last_commit": "2022-04-23",
+      "last_updated": "2022-04-23"
+    },
+    {
+      "name": "Metafloki",
+      "url": null,
+      "description": "I worked on Metafloki, an NFT marketplace interface. The project explored browsing items, filtering listings, displaying attributes, and connecting marketplace components.",
+      "fork": false,
+      "first_commit": "2022-02-26",
+      "last_commit": "2022-04-01",
+      "last_updated": "2022-04-01",
+      "image": {
+        "src": "/graveyard/images/metafloki.png",
+        "alt": "Metafloki logo"
+      }
+    },
+    {
+      "name": "Murder NFT",
+      "url": null,
+      "description": "I worked on a landing page for the Murder NFT project. The interface used custom artwork and SVG assets, with work on image loading and presentation.",
+      "fork": false,
+      "first_commit": "2022-02-06",
+      "last_commit": "2022-03-14",
+      "last_updated": "2022-03-14",
+      "image": {
+        "src": "/graveyard/images/murder-nft.png",
+        "alt": "Murder NFT logo"
+      }
+    },
+    {
+      "name": "Telegram Autoposter",
+      "url": "https://github.com/elcharitas/tg-autoposter",
+      "description": "I built a Python tool to automate posting messages to Telegram chats. The work covered coordinating messages, controlling posting delays, and turning the initial script into a more complete tool.",
+      "fork": false,
+      "first_commit": "2022-02-12",
+      "last_commit": "2022-02-22",
+      "last_updated": "2022-02-22"
+    },
+    {
+      "name": "MangaKo",
+      "url": "https://github.com/elcharitas/mangako-moralis-hackathon",
+      "description": "MangaKo was an NFT marketplace built for the Moralis Hackathon with two teammates. I worked on the web interface, Moralis integration, and a Solidity minting contract.",
+      "fork": false,
+      "first_commit": "2022-01-19",
+      "last_commit": "2022-01-30",
+      "last_updated": "2022-01-30",
+      "image": {
+        "src": "/graveyard/images/mangako.png",
+        "alt": "MangaKo logo"
+      }
+    },
+    {
+      "name": "WatchWith",
+      "url": null,
+      "description": "WatchWith was an experiment in shared online watching. I worked on stream communication, playback time tracking, comments, and user profiles using Laravel and Svelte.",
+      "fork": false,
+      "first_commit": "2021-10-19",
+      "last_commit": "2021-12-12",
+      "last_updated": "2021-12-12",
+      "image": {
+        "src": "/graveyard/images/watchwith.png",
+        "alt": "WatchWith icon"
+      }
+    },
+    {
+      "name": "js-dot",
+      "url": "https://github.com/elcharitas/js-dot",
+      "description": "js-dot was a small JavaScript library for reading and writing nested objects with dot notation. It supported path lookups, default values, and an Object.dot helper.",
+      "fork": false,
+      "first_commit": "2020-12-28",
+      "last_commit": "2021-04-15",
+      "last_updated": "2021-04-15"
+    },
+    {
+      "name": "Waxe",
+      "url": "https://github.com/elcharitas/waxe",
+      "description": "Waxe was a JavaScript template engine inspired by Laravel Blade. I worked on directives, conditionals, sections, and relative template paths in a pluggable compiler and renderer.",
+      "fork": false,
+      "first_commit": "2021-01-06",
+      "last_commit": "2021-01-18",
+      "last_updated": "2021-01-18"
+    },
+    {
+      "name": "My Eleventy blog",
+      "url": "https://github.com/elcharitas/elcharitas.github.io",
+      "description": "This was my first attempt at building a blog from scratch with Eleventy and plain CSS. It combined writing, a portfolio, feeds, and an archive in a static site.",
+      "fork": false,
+      "first_commit": "2020-11-10",
+      "last_commit": "2020-12-31",
+      "last_updated": "2020-12-31"
+    },
+    {
+      "name": "cli-njk",
+      "url": "https://github.com/elcharitas/cli-njk",
+      "description": "cli-njk was a command-line utility for working with Nunjucks templates. I explored making template rendering available through a small CLI.",
+      "fork": false,
+      "first_commit": "2020-11-27",
+      "last_commit": "2020-12-29",
+      "last_updated": "2020-12-29"
+    },
+    {
+      "name": "KnuckJS",
+      "url": "https://github.com/elcharitas/knuckjs",
+      "description": "KnuckJS was a lightweight JavaScript framework for client-rendered applications. I explored routing, template integration, and small controller helpers without committing to one template engine.",
+      "fork": false,
+      "first_commit": "2020-12-04",
+      "last_commit": "2020-12-16",
+      "last_updated": "2020-12-16"
+    },
+    {
+      "name": "Laciudad",
+      "url": null,
+      "description": "I worked on the backend of Laciudad, a social commerce platform. The Laravel application included profiles, custom profile links, and wallet features.",
+      "fork": false,
+      "first_commit": "2020-05-16",
+      "last_commit": "2020-08-24",
+      "last_updated": "2020-08-24",
+      "image": {
+        "src": "/graveyard/images/laciudad.jpg",
+        "alt": "Laciudad logo"
+      }
+    }
+  ]
+}

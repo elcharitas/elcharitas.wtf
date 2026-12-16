@@ -7,6 +7,7 @@ mod blog {
     pub mod slug;
 }
 mod error;
+mod graveyard;
 mod home;
 pub mod newsletter;
 mod projects;
@@ -31,6 +32,8 @@ pub fn create_router() -> Router {
     let router = Router::new()
         .route("/", get(home::home_handler))
         .route("/resume", get(resume::page::resume_handler))
+        .route("/graveyard", get(graveyard::graveyard_handler))
+        .route("/graveyard/images/{name}", get(graveyard::image_handler))
         .route("/styles.css", get(assets::styles_handler))
         .route("/syntax.js", get(assets::syntax_handler))
         .route("/fonts/{name}", get(assets::font_handler))

@@ -114,7 +114,7 @@ main:focus { outline: none; }
 .brand-symbol { display: inline-block; color: var(--accent); font-size: 24px; line-height: 1; margin-right: 8px; transform: rotate(-12deg); transition: transform 650ms var(--ease); }
 .site-brand:hover .brand-symbol { transform: rotate(168deg); }
 .brand-period { color: var(--accent); }
-.desktop-nav { display: flex; gap: 24px; }
+.desktop-nav { display: flex; gap: 20px; }
 .desktop-nav a { font-size: 12px; color: var(--muted); transition: color 180ms ease; }
 .desktop-nav a:hover, .desktop-nav a.active { color: var(--ink); }
 .desktop-nav a.active { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 7px; }
@@ -239,6 +239,15 @@ main:focus { outline: none; }
 .garden-index-copy > span { color: var(--muted); font-size: 12px; }
 .garden-index-arrow { color: var(--accent); }
 .garden-index-row:hover .garden-index-copy strong { color: var(--accent-strong); }
+.graveyard-entry { display: flex; align-items: flex-start; gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.graveyard-entry-copy { flex: 1; min-width: 0; }
+.graveyard-entry h2 { margin: 6px 0 12px; color: var(--ink); font-size: 17px; font-weight: 400; overflow-wrap: anywhere; }
+.graveyard-entry h2 a:hover { color: var(--accent-strong); }
+.graveyard-entry h2 a > span { color: var(--accent); }
+.graveyard-description { color: var(--text-body); font-size: 13px; line-height: 1.9; }
+.graveyard-dates { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; color: var(--muted); font-size: 10px; }
+.graveyard-image { width: 112px; height: 112px; flex-shrink: 0; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; padding: 8px; background: #fff; }
+.graveyard-image-dark { background: #111827; }
 #click_to_load_rows > * { width: 100%; }
 .focus-row { border-top: 1px solid var(--line); padding: 16px 0; }
 .focus-title { color: var(--ink); font-size: 13px; }
@@ -268,6 +277,8 @@ main:focus { outline: none; }
     .footer-bottom { align-items: flex-start; flex-direction: column; gap: 14px; }
 }
 @media (max-width: 540px) {
+    .graveyard-entry { gap: 16px; }
+    .graveyard-image { width: 64px; height: 64px; padding: 5px; }
     .site-header { gap: 12px; }
     .header-actions { gap: 6px; }
     .garden-layout { padding: 0 24px; }

@@ -115,6 +115,10 @@ lazy_static! {
             href: "/resume"
         },
         NavigationInfo {
+            name: "Graveyard",
+            href: "/graveyard"
+        },
+        NavigationInfo {
             name: "Timeline",
             href: "/adventures"
         },
